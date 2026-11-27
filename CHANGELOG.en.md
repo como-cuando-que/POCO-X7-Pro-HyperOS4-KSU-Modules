@@ -1,0 +1,44 @@
+> 🌐 [Español](CHANGELOG.md) | **English**
+
+# General Changelog — KernelSU Next Modules (POCO X7 Pro / HyperOS 4 EEA)
+
+* **Authors:** [`como-cuando-que`](https://github.com/como-cuando-que) & **Antigravity**
+* **Documentation:** [README.en.md](README.en.md) · **Downloads:** [GitHub Releases](https://github.com/como-cuando-que/POCO-X7-Pro-HyperOS4-KSU-Modules/releases)
+
+---
+
+## 1. Xiaomi Dialer, InCallUI & Messages (HyperOS 4 EEA)
+
+* **ID:** `xiaomi_dialer_mms_hos4_eea`
+* **Latest Release:** [dialer-v1.1-HOS4](https://github.com/como-cuando-que/POCO-X7-Pro-HyperOS4-KSU-Modules/releases/tag/dialer-v1.1-HOS4) · **Files:** [Folder](./Xiaomi_Dialer_InCallUI_Messages_HOS4_EEA/) · **Details:** [CHANGELOG.en.md](./Xiaomi_Dialer_InCallUI_Messages_HOS4_EEA/CHANGELOG.en.md)
+
+### `v1.1-HOS4` (`versionCode=110`)
+* Added safety-guarded `service.sh`: verifies that all 3 Xiaomi packages (`com.android.contacts`, `com.android.incallui`, `com.android.mms`) mounted properly before uninstalling (for user `0`) Google telephony apps (`com.google.android.dialer`, `com.google.android.apps.messaging`, `com.google.android.contacts`) and `com.android.phone.cust.overlay.miui`, and automatically sets Xiaomi as default `DIALER` and `SMS` role holders.
+* Added 100 % reversible `uninstall.sh`: clears `package_cache` for the 3 Xiaomi APKs and drops a self-deleting one-shot script (`/data/adb/service.d/restore_google_telephony_once.sh`) that automatically restores all 4 Google apps and roles on next boot (canceling itself if the module is reinstalled).
+* Updated author to `como-cuando-que & Antigravity`, added versioned archive naming (`Xiaomi_Dialer_InCallUI_Messages_HOS4_EEA_v1.1-HOS4.zip`), and validated all scripts with Unix `LF` line endings (`sh -n` clean, `0755`/`0644` permissions).
+
+### `v1.0-HOS4` (`versionCode=100`)
+* Initial release for POCO X7 Pro (`rodin_eea`) on HyperOS 4 EEA (`OS4.0.1.0.XOJEUXM`, Android 17 / SDK 37).
+* Systemless mount into `/system_ext/priv-app/` of the 3 official signed Xiaomi APKs: `MiuiContacts` (`18.30.00.75`), `MiuiInCallUI` (`40.01.63` with Call Recorder), and `MiuiMms` (`18.0.0.54-gl`).
+* Included `privapp-permissions-xiaomi-dialer-eea.xml` with all 65 `signature|privileged` permissions for Android 17 (`enforce`), achieving `0` `privapp` errors.
+* Required manual removal of Google telephony apps and manual `DIALER`/`SMS` role assignment after installation.
+
+---
+
+## 2. HyperOS 4 Flagship Visual Unlock (`rodin`)
+
+* **ID:** `hos4_flagship_visual_rodin`
+* **Latest Release:** [visual-v1.1](https://github.com/como-cuando-que/POCO-X7-Pro-HyperOS4-KSU-Modules/releases/tag/visual-v1.1) · **Files:** [Folder](./HyperOS4_Flagship_Visual_Unlock_rodin/) · **Details:** [CHANGELOG.en.md](./HyperOS4_Flagship_Visual_Unlock_rodin/CHANGELOG.en.md)
+
+### `v1.1` (`versionCode=110`)
+* Removed `persist.sys.device.freeform_hwui_shadow_supported` from `post-fs-data.sh` (keeps floating windows without extra HWUI shadows, stock `false`).
+* Improved `uninstall.sh`: added cleanup of `persist.sys.background_blur_setting` from `/data/property/persistent_properties` (created by the launcher when the mode is enabled), alongside the other visual keys and `Settings.Secure`.
+* Updated `module.prop` description, `customize.sh` output, author (`como-cuando-que & Antigravity`), and versioned archive name (`HyperOS4_Flagship_Visual_Unlock_rodin_v1.1.zip`) to match the exact 8 active properties.
+* Live-verified post-reboot on `OS4.0.1.0.XOJEUXM`: `isBionicsEnabled=true`, `computilityLevel=2025-5`, `SELinux=Enforcing`, `FATAL_CRASHES=0`, `GLASS_FAILS=0`.
+
+### `v1.0` (`versionCode=100`)
+* Initial release for POCO X7 Pro (`rodin_eea`) on HyperOS 4 EEA (`OS4.0.1.0.XOJEUXM`, Android 17).
+* **Level 1:** enabled Advanced Textures (`background_blur_supported=true`, `background_blur_status_default=true`), HyperOS 4 visual generation (`advanced_visual_release=5`: `GlassBloom`, `MiBloomStroke`, `MiColorAdjust`, Control Center `MiBackgroundStyle` v5, *Boost Blur*, and curved popup animations), and Liquid Glass / Bionic Material (`bionic_material_supported=true` + **Classic / Transparent** picker in Settings).
+* **Safe Level 2:** raised `computility` V1 to `5/5` (`HIGH` → AGSL animated music GPU shader) and `computilityV2.gpulevel` / `devicelevel` to `3/3` (`HIGH_V2` → lockscreen Variable Fonts, smooth freeform rotation animations, MediaTek high-tier `bloom_stroke` profile, and up to 20 lockscreen notifications), keeping `computilityV2.cpulevel=2` (stock RAM/ZRAM) and kernel untouched.
+* Non-persistent injection via `resetprop -n` in `post-fs-data.sh` + automatic cleanup in `uninstall.sh`.
+* Experimentally included `persist.sys.device.freeform_hwui_shadow_supported=true` (removed in `v1.1`).
