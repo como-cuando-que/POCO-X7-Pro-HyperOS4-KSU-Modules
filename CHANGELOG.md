@@ -9,7 +9,8 @@ Este archivo consolida el historial de versiones de ambos módulos desde su prim
 ## 1. Xiaomi Dialer, InCallUI & Messages (HyperOS 4 EEA)
 
 - **ID:** `xiaomi_dialer_mms_hos4_eea`
-- **Archivo actual:** [`Xiaomi_Dialer_InCallUI_Messages_HOS4_EEA_v1.1-HOS4.zip`](./Xiaomi_Dialer_InCallUI_Messages_HOS4_EEA/Xiaomi_Dialer_InCallUI_Messages_HOS4_EEA_v1.1-HOS4.zip)
+- **Descarga `.zip` (Release):** [`Xiaomi_Dialer_InCallUI_Messages_HOS4_EEA_v1.1-HOS4.zip`](https://github.com/como-cuando-que/POCO-X7-Pro-HyperOS4-KSU-Modules/releases/tag/dialer-v1.1-HOS4)
+- **Archivos sin comprimir:** [Xiaomi_Dialer_InCallUI_Messages_HOS4_EEA/](./Xiaomi_Dialer_InCallUI_Messages_HOS4_EEA/)
 - **Changelog detallado:** [Xiaomi_Dialer_InCallUI_Messages_HOS4_EEA/CHANGELOG.md](./Xiaomi_Dialer_InCallUI_Messages_HOS4_EEA/CHANGELOG.md)
 
 ### `v1.1-HOS4` (`versionCode=110`)
@@ -29,7 +30,8 @@ Este archivo consolida el historial de versiones de ambos módulos desde su prim
 ## 2. HyperOS 4 Flagship Visual Unlock (`rodin`)
 
 - **ID:** `hos4_flagship_visual_rodin`
-- **Archivo actual:** [`HyperOS4_Flagship_Visual_Unlock_rodin_v1.1.zip`](./HyperOS4_Flagship_Visual_Unlock_rodin/HyperOS4_Flagship_Visual_Unlock_rodin_v1.1.zip)
+- **Descarga `.zip` (Release):** [`HyperOS4_Flagship_Visual_Unlock_rodin_v1.1.zip`](https://github.com/como-cuando-que/POCO-X7-Pro-HyperOS4-KSU-Modules/releases/tag/visual-v1.1)
+- **Archivos sin comprimir:** [HyperOS4_Flagship_Visual_Unlock_rodin/](./HyperOS4_Flagship_Visual_Unlock_rodin/)
 - **Changelog detallado:** [HyperOS4_Flagship_Visual_Unlock_rodin/CHANGELOG.md](./HyperOS4_Flagship_Visual_Unlock_rodin/CHANGELOG.md)
 
 ### `v1.1` (`versionCode=110`)

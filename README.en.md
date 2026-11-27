@@ -5,17 +5,21 @@
 Collection of custom **KernelSU Next** modules built and verified on the **POCO X7 Pro (`rodin_eea`)** running **HyperOS 4 EEA (`OS4.0.1.0.XOJEUXM`, Android 17 / SDK 37)** with stock or **EVONIX 4.6.1** kernel.
 
 - **Authors:** [`como-cuando-que`](https://github.com/como-cuando-que) & **Antigravity**
+- **Flashable `.zip` Downloads:** [GitHub Releases](https://github.com/como-cuando-que/POCO-X7-Pro-HyperOS4-KSU-Modules/releases)
 - **Main Debloat & Optimization Guide:** [POCO-X7-Pro-HyperOS4-Debloat-Optimize](https://github.com/como-cuando-que/POCO-X7-Pro-HyperOS4-Debloat-Optimize)
 - **Full Changelog:** [CHANGELOG.md](./CHANGELOG.md)
+
+> [!NOTE]
+> Each module folder holds the **complete uncompressed module files** (`module.prop`, scripts, permissions, and APKs) along with its `CHANGELOG.md` for transparency and auditing. Ready-to-flash `.zip` packages for **KernelSU Next** are published under **[GitHub Releases](https://github.com/como-cuando-que/POCO-X7-Pro-HyperOS4-KSU-Modules/releases)**.
 
 ---
 
 ## Included Modules
 
-| Module | ID | Version | Direct Download | Changelog | Size | SHA-256 |
+| Module | ID | Version | `.zip` Download (Releases) | Files / Changelog | Size | SHA-256 |
 |---|---|---|---|---|---|---|
-| **Xiaomi Dialer, InCallUI & Messages (HyperOS 4 EEA)** | `xiaomi_dialer_mms_hos4_eea` | `v1.1-HOS4` | [Xiaomi_Dialer_InCallUI_Messages_HOS4_EEA_v1.1-HOS4.zip](./Xiaomi_Dialer_InCallUI_Messages_HOS4_EEA/Xiaomi_Dialer_InCallUI_Messages_HOS4_EEA_v1.1-HOS4.zip) | [CHANGELOG.md](./Xiaomi_Dialer_InCallUI_Messages_HOS4_EEA/CHANGELOG.md) | `37,597,246 B` (~35.9 MiB) | `0419145917c2e24d06e1e4f2d4630e17998ddf1f80cf663288ea0675c9743d20` |
-| **HyperOS 4 Flagship Visual Unlock (`rodin`)** | `hos4_flagship_visual_rodin` | `v1.1` | [HyperOS4_Flagship_Visual_Unlock_rodin_v1.1.zip](./HyperOS4_Flagship_Visual_Unlock_rodin/HyperOS4_Flagship_Visual_Unlock_rodin_v1.1.zip) | [CHANGELOG.md](./HyperOS4_Flagship_Visual_Unlock_rodin/CHANGELOG.md) | `2,954 B` (~2.9 KB) | `edf24fd5a9dd38a0e923b847617926595bc13288a94c25e122ef397590c36611` |
+| **Xiaomi Dialer, InCallUI & Messages (HyperOS 4 EEA)** | `xiaomi_dialer_mms_hos4_eea` | `v1.1-HOS4` | [Release `dialer-v1.1-HOS4`](https://github.com/como-cuando-que/POCO-X7-Pro-HyperOS4-KSU-Modules/releases/tag/dialer-v1.1-HOS4) · [Direct `.zip`](https://github.com/como-cuando-que/POCO-X7-Pro-HyperOS4-KSU-Modules/releases/download/dialer-v1.1-HOS4/Xiaomi_Dialer_InCallUI_Messages_HOS4_EEA_v1.1-HOS4.zip) | [Folder](./Xiaomi_Dialer_InCallUI_Messages_HOS4_EEA/) · [CHANGELOG](./Xiaomi_Dialer_InCallUI_Messages_HOS4_EEA/CHANGELOG.md) | `37,597,246 B` (~35.9 MiB) | `0419145917c2e24d06e1e4f2d4630e17998ddf1f80cf663288ea0675c9743d20` |
+| **HyperOS 4 Flagship Visual Unlock (`rodin`)** | `hos4_flagship_visual_rodin` | `v1.1` | [Release `visual-v1.1`](https://github.com/como-cuando-que/POCO-X7-Pro-HyperOS4-KSU-Modules/releases/tag/visual-v1.1) · [Direct `.zip`](https://github.com/como-cuando-que/POCO-X7-Pro-HyperOS4-KSU-Modules/releases/download/visual-v1.1/HyperOS4_Flagship_Visual_Unlock_rodin_v1.1.zip) | [Folder](./HyperOS4_Flagship_Visual_Unlock_rodin/) · [CHANGELOG](./HyperOS4_Flagship_Visual_Unlock_rodin/CHANGELOG.md) | `2,954 B` (~2.9 KB) | `edf24fd5a9dd38a0e923b847617926595bc13288a94c25e122ef397590c36611` |
 
 ---
 
