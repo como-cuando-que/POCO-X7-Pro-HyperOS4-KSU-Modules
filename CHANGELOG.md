@@ -54,3 +54,16 @@
 * Lanzamiento inicial para POCO X7 Pro (`rodin_eea`) en HyperOS 4 EEA (`OS4.0.1.0.XOJEUXM`, Android 17).
 * Parcheo dinámico al instalar (`customize.sh`) de `/product/etc/device_features/rodin.xml` para insertar `<item>90</item>` dentro de `fpsList` (`120 / 90 / 60 Hz`), desbloqueando el botón nativo **90 Hz** en *Ajustes → Pantalla y brillo → Frecuencia de actualización → Personalizada* sin sobrescribir cambios de futuras actualizaciones.
 * Desinstalación limpia (`uninstall.sh`): restablece automáticamente `120 Hz` tras reiniciar si `90 Hz` estaba activo.
+
+---
+
+## 4. HyperOS 4 5 Notification Icons (`rodin`)
+
+* **ID:** `hos4_5_notif_icons_rodin`
+* **Release actual:** [notif5icons-v1.0](https://github.com/como-cuando-que/POCO-X7-Pro-HyperOS4-KSU-Modules/releases/tag/notif5icons-v1.0) · **Archivos:** [Carpeta](./HyperOS4_5_Notif_Icons_rodin/) · **Detalle:** [CHANGELOG.md](./HyperOS4_5_Notif_Icons_rodin/CHANGELOG.md)
+
+### `v1.0` (`versionCode=100`)
+* Lanzamiento inicial para POCO X7 Pro (`rodin_eea`) en HyperOS 4 EEA (`OS4.0.1.0.XOJEUXM`, Android 17).
+* Overlay RRO estático ligero (`/product/overlay/HyperOS4NotifIcons5Overlay.apk`, 77 idiomas nativos) dirigido a `com.android.settings` que reemplaza las opciones del límite de iconos de notificación (`Ninguno / 1 / 3`) por **`1 icono` / `3 iconos` / `5 iconos`** (`["1", "3", "5"]`) sin modificar `Settings.apk` ni `MiuiSystemUI.apk`.
+* Verificado en vivo en `OS4.0.1.0.XOJEUXM`: `STATE_ENABLED` (`mPriority=61`), `iconLimit=5` activo en `MiuiSystemUI`, `SELinux=Enforcing`, `0` crashes.
+* Desinstalación limpia (`uninstall.sh`): limpia `package_cache` y restablece automáticamente `3` tras reiniciar si `5` estaba activo.

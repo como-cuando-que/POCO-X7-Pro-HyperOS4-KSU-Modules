@@ -28,7 +28,8 @@ POCO-X7-Pro-HyperOS4-KSU-Modules/
 ├── CHANGELOG.en.md                                  # General changelog (English)
 ├── Xiaomi_Dialer_InCallUI_Messages_HOS4_EEA/        # Uncompressed files + CHANGELOG (ES/EN)
 ├── HyperOS4_Flagship_Visual_Unlock_rodin/           # Uncompressed files + CHANGELOG (ES/EN)
-└── HyperOS4_90Hz_Unlock_rodin/                      # Uncompressed files + CHANGELOG (ES/EN)
+├── HyperOS4_90Hz_Unlock_rodin/                      # Uncompressed files + CHANGELOG (ES/EN)
+└── HyperOS4_5_Notif_Icons_rodin/                    # Uncompressed files + CHANGELOG (ES/EN)
 ```
 
 > [!NOTE]
@@ -43,6 +44,7 @@ POCO-X7-Pro-HyperOS4-KSU-Modules/
 | 1 | **Xiaomi Dialer, InCallUI & Messages** (`xiaomi_dialer_mms_hos4_eea`) | `v1.1-HOS4` | [Release `dialer-v1.1-HOS4`](https://github.com/como-cuando-que/POCO-X7-Pro-HyperOS4-KSU-Modules/releases/tag/dialer-v1.1-HOS4) · [Direct `.zip`](https://github.com/como-cuando-que/POCO-X7-Pro-HyperOS4-KSU-Modules/releases/download/dialer-v1.1-HOS4/Xiaomi_Dialer_InCallUI_Messages_HOS4_EEA_v1.1-HOS4.zip) | [Folder](./Xiaomi_Dialer_InCallUI_Messages_HOS4_EEA/) · [CHANGELOG](./Xiaomi_Dialer_InCallUI_Messages_HOS4_EEA/CHANGELOG.en.md) |
 | 2 | **HyperOS 4 Flagship Visual Unlock (`rodin`)** (`hos4_flagship_visual_rodin`) | `v1.1` | [Release `visual-v1.1`](https://github.com/como-cuando-que/POCO-X7-Pro-HyperOS4-KSU-Modules/releases/tag/visual-v1.1) · [Direct `.zip`](https://github.com/como-cuando-que/POCO-X7-Pro-HyperOS4-KSU-Modules/releases/download/visual-v1.1/HyperOS4_Flagship_Visual_Unlock_rodin_v1.1.zip) | [Folder](./HyperOS4_Flagship_Visual_Unlock_rodin/) · [CHANGELOG](./HyperOS4_Flagship_Visual_Unlock_rodin/CHANGELOG.en.md) |
 | 3 | **HyperOS 4 90Hz Refresh Rate Unlock (`rodin`)** (`hos4_90hz_unlock_rodin`) | `v1.0` | [Release `refresh90hz-v1.0`](https://github.com/como-cuando-que/POCO-X7-Pro-HyperOS4-KSU-Modules/releases/tag/refresh90hz-v1.0) · [Direct `.zip`](https://github.com/como-cuando-que/POCO-X7-Pro-HyperOS4-KSU-Modules/releases/download/refresh90hz-v1.0/HyperOS4_90Hz_Unlock_rodin_v1.0.zip) | [Folder](./HyperOS4_90Hz_Unlock_rodin/) · [CHANGELOG](./HyperOS4_90Hz_Unlock_rodin/CHANGELOG.en.md) |
+| 4 | **HyperOS 4 5 Notification Icons (`rodin`)** (`hos4_5_notif_icons_rodin`) | `v1.0` | [Release `notif5icons-v1.0`](https://github.com/como-cuando-que/POCO-X7-Pro-HyperOS4-KSU-Modules/releases/tag/notif5icons-v1.0) · [Direct `.zip`](https://github.com/como-cuando-que/POCO-X7-Pro-HyperOS4-KSU-Modules/releases/download/notif5icons-v1.0/HyperOS4_5_Notif_Icons_rodin_v1.0.zip) | [Folder](./HyperOS4_5_Notif_Icons_rodin/) · [CHANGELOG](./HyperOS4_5_Notif_Icons_rodin/CHANGELOG.en.md) |
 
 ---
 
@@ -92,24 +94,38 @@ Unlocks the native **`90 Hz`** option alongside **`60 Hz`** and **`120 Hz`** und
 
 ---
 
-## 4. Quick Start & Uninstallation
+## 4. HyperOS 4 5 Notification Icons (`rodin`)
 
-### Installation
-1. Download the module `.zip` from **[GitHub Releases](https://github.com/como-cuando-que/POCO-X7-Pro-HyperOS4-KSU-Modules/releases)** and copy it to your phone (e.g., `/sdcard/Documents/`).
-2. *(For **Xiaomi Dialer** and **90Hz Refresh Rate Unlock**)* Make sure **Unmount modules by default** is disabled in **KernelSU Next → Settings** and the **[Hybrid Mount](https://github.com/Hybrid-Mount/meta-hybrid_mount)** metamodule is installed and rebooted.
-3. Open **KernelSU Next → Modules → Install**, select the `.zip`, and **reboot** your phone.
-4. *(If installing **Flagship Visual Unlock**)* Open *Settings → Display & brightness → Advanced textures* to switch between **Transparent (Liquid Glass)** and **Classic**.
-5. *(If installing **90Hz Refresh Rate Unlock**)* Open *Settings → Display & brightness → Refresh rate → Custom* to choose between **60 / 90 / 120 Hz**.
+Replaces the status bar notification icon limit options (`None / 1 / 3`) with **`1 icon` / `3 icons` / `5 icons`** under *Settings → Notifications & status bar → Customize icon display*.
 
-### Uninstallation
-Uninstall the module from **KernelSU Next → Modules** and reboot. All 3 modules include `uninstall.sh` to automatically restore stock state.
+* **Lightweight static RRO overlay (`/product/overlay/HyperOS4NotifIcons5Overlay.apk`):** overrides only `notification_icon_counts_entries` and `notification_icon_counts_values` by resource name (`hasCode="false"`, zero edits to `Settings.apk` or `MiuiSystemUI.apk`; **77 native locales** and forward-compatible across future HyperOS 4 updates; requires «Unmount modules by default» disabled + Hybrid Mount; does **not** require `DisableApkVerification`).
+* **Native `MiuiSystemUI` support:** leverages native `iconLimit=5` support in `NotificationIconObserver` and `NotificationIconContainer` without patching SystemUI, while keeping the exact 3-item array size (`1 / 3 / 5`) expected by `Settings.apk` to prevent crashes.
+* **Clean uninstallation (`uninstall.sh`):** clears the overlay entry in `package_cache` and automatically restores `3 icons` on next boot if `5 icons` was active.
+
+📂 **Files & changes:** [Module folder](./HyperOS4_5_Notif_Icons_rodin/) · [CHANGELOG.en.md](./HyperOS4_5_Notif_Icons_rodin/CHANGELOG.en.md)
 
 ---
 
-## 5. Integrity (SHA-256)
+## 5. Quick Start & Uninstallation
+
+### Installation
+1. Download the module `.zip` from **[GitHub Releases](https://github.com/como-cuando-que/POCO-X7-Pro-HyperOS4-KSU-Modules/releases)** and copy it to your phone (e.g., `/sdcard/Documents/`).
+2. *(For **Xiaomi Dialer**, **90Hz Refresh Rate Unlock**, and **5 Notification Icons**)* Make sure **Unmount modules by default** is disabled in **KernelSU Next → Settings** and the **[Hybrid Mount](https://github.com/Hybrid-Mount/meta-hybrid_mount)** metamodule is installed and rebooted.
+3. Open **KernelSU Next → Modules → Install**, select the `.zip`, and **reboot** your phone.
+4. *(If installing **Flagship Visual Unlock**)* Open *Settings → Display & brightness → Advanced textures* to switch between **Transparent (Liquid Glass)** and **Classic**.
+5. *(If installing **90Hz Refresh Rate Unlock**)* Open *Settings → Display & brightness → Refresh rate → Custom* to choose between **60 / 90 / 120 Hz**.
+6. *(If installing **5 Notification Icons**)* Open *Settings → Notifications & status bar → Customize icon display* to choose between **1 / 3 / 5 icons**.
+
+### Uninstallation
+Uninstall the module from **KernelSU Next → Modules** and reboot. All 4 modules include `uninstall.sh` to automatically restore stock state.
+
+---
+
+## 6. Integrity (SHA-256)
 
 | File (Releases) | Size | SHA-256 |
 |---|---:|---|
 | `Xiaomi_Dialer_InCallUI_Messages_HOS4_EEA_v1.1-HOS4.zip` | `37,597,246 B` | `0419145917c2e24d06e1e4f2d4630e17998ddf1f80cf663288ea0675c9743d20` |
 | `HyperOS4_Flagship_Visual_Unlock_rodin_v1.1.zip` | `2,954 B` | `edf24fd5a9dd38a0e923b847617926595bc13288a94c25e122ef397590c36611` |
 | `HyperOS4_90Hz_Unlock_rodin_v1.0.zip` | `2,620 B` | `05d75db2326b956d1ede734460e54a96c14b2c06326c1ace36e4f4c0ad7cb00a` |
+| `HyperOS4_5_Notif_Icons_rodin_v1.0.zip` | `9,083 B` | `e13f42561b4ec026780102884b9d7e1d04d501bbe98898c4d45d2376786165d2` |

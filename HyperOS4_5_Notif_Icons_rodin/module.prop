@@ -1,0 +1,6 @@
+id=hos4_5_notif_icons_rodin
+name=HyperOS 4 5 Notification Icons (rodin)
+version=v1.0
+versionCode=100
+author=como-cuando-que & Antigravity
+description=Replaces the status bar notification icon limit options (0/1/3) with 1/3/5 icons via a lightweight static RRO overlay in /product/overlay/ (zero Settings.apk/SystemUI modification, 100% reversible).
