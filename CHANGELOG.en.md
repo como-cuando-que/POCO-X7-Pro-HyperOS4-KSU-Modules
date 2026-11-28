@@ -42,3 +42,15 @@
 * **Safe Level 2:** raised `computility` V1 to `5/5` (`HIGH` → AGSL animated music GPU shader) and `computilityV2.gpulevel` / `devicelevel` to `3/3` (`HIGH_V2` → lockscreen Variable Fonts, smooth freeform rotation animations, MediaTek high-tier `bloom_stroke` profile, and up to 20 lockscreen notifications), keeping `computilityV2.cpulevel=2` (stock RAM/ZRAM) and kernel untouched.
 * Non-persistent injection via `resetprop -n` in `post-fs-data.sh` + automatic cleanup in `uninstall.sh`.
 * Experimentally included `persist.sys.device.freeform_hwui_shadow_supported=true` (removed in `v1.1`).
+
+---
+
+## 3. HyperOS 4 90Hz Refresh Rate Unlock (`rodin`)
+
+* **ID:** `hos4_90hz_unlock_rodin`
+* **Latest Release:** [refresh90hz-v1.0](https://github.com/como-cuando-que/POCO-X7-Pro-HyperOS4-KSU-Modules/releases/tag/refresh90hz-v1.0) · **Files:** [Folder](./HyperOS4_90Hz_Unlock_rodin/) · **Details:** [CHANGELOG.en.md](./HyperOS4_90Hz_Unlock_rodin/CHANGELOG.en.md)
+
+### `v1.0` (`versionCode=100`)
+* Initial release for POCO X7 Pro (`rodin_eea`) on HyperOS 4 EEA (`OS4.0.1.0.XOJEUXM`, Android 17).
+* Dynamic install-time patching (`customize.sh`) of `/product/etc/device_features/rodin.xml` to insert `<item>90</item>` into `fpsList` (`120 / 90 / 60 Hz`), exposing the native **90 Hz** picker in *Settings → Display & brightness → Refresh rate → Custom* while remaining forward-compatible with future HyperOS 4 updates.
+* Clean uninstallation (`uninstall.sh`): automatically restores `120 Hz` on next boot if `90 Hz` was active.

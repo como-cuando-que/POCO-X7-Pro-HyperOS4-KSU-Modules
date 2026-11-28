@@ -1,0 +1,6 @@
+id=hos4_90hz_unlock_rodin
+name=HyperOS 4 90Hz Refresh Rate Unlock (rodin)
+version=v1.0
+versionCode=100
+author=como-cuando-que & Antigravity
+description=Dynamically patches /product/etc/device_features/rodin.xml at install time to add native 90Hz to fpsList (60 / 90 / 120 Hz) in Settings > Display & brightness > Refresh rate. Future-proof across HyperOS 4 updates; zero ROM partitions modified.
