@@ -8,7 +8,7 @@ Colección de módulos propios para **KernelSU Next**, desarrollados y verificad
 |---|---|
 | **Dispositivo / Código** | POCO X7 Pro EEA (`rodin_eea` · `2412DPC0AG`) |
 | **ROM Base verificada** | **HyperOS 4 EEA — `OS4.0.1.0.XOJEUXM`** (Android 17 · SDK 37) |
-| **Kernel / Gestor Root** | Kernel stock o **[EVONIX 4.6.1](https://github.com/NEESCHAL-3/EVONIX-Kernel/)** · **[KernelSU Next](https://github.com/KernelSU-Next/KernelSU-Next)** (`v3.4.2`) |
+| **Kernel / Gestor Root** | Kernel stock o **[EVONIX 4.6.1](https://github.com/NEESCHAL-3/EVONIX-Kernel/)** ([`EVONIX-V4.6.1-HyperOS-KSU-SUSFS-rodin.zip`](https://github.com/NEESCHAL-3/EVONIX-Kernel/releases/download/v4.6.1/EVONIX-V4.6.1-HyperOS-KSU-SUSFS-rodin.zip)) · **[KernelSU Next](https://github.com/KernelSU-Next/KernelSU-Next)** (`v3.4.2`) |
 | **Autores** | **[`como-cuando-que`](https://github.com/como-cuando-que)** & **Antigravity** |
 | **Guía principal** | **[POCO-X7-Pro-HyperOS4-Debloat-Optimize](https://github.com/como-cuando-que/POCO-X7-Pro-HyperOS4-Debloat-Optimize)** |
 | **Descargas / Historial** | **[GitHub Releases](https://github.com/como-cuando-que/POCO-X7-Pro-HyperOS4-KSU-Modules/releases)** · **[CHANGELOG.md](CHANGELOG.md)** |
