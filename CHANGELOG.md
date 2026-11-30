@@ -10,7 +10,12 @@
 ## 1. Xiaomi Dialer, InCallUI & Messages (HyperOS 4 EEA)
 
 * **ID:** `xiaomi_dialer_mms_hos4_eea`
-* **Release actual:** [dialer-v1.1-HOS4](https://github.com/como-cuando-que/POCO-X7-Pro-HyperOS4-KSU-Modules/releases/tag/dialer-v1.1-HOS4) · **Archivos:** [Carpeta](./Xiaomi_Dialer_InCallUI_Messages_HOS4_EEA/) · **Detalle:** [CHANGELOG.md](./Xiaomi_Dialer_InCallUI_Messages_HOS4_EEA/CHANGELOG.md)
+* **Release actual:** [dialer-v1.2-HOS4](https://github.com/como-cuando-que/POCO-X7-Pro-HyperOS4-KSU-Modules/releases/tag/dialer-v1.2-HOS4) · **Archivos:** [Carpeta](./Xiaomi_Dialer_InCallUI_Messages_HOS4_EEA/) · **Detalle:** [CHANGELOG.md](./Xiaomi_Dialer_InCallUI_Messages_HOS4_EEA/CHANGELOG.md)
+
+### `v1.2-HOS4` (`versionCode=120`)
+* Actualizado **`MiuiInCallUI`** (`com.android.incallui`) de `40.01.63` (`6074`) a **`40.01.64` (`6082`, `targetSdk 37`, firma oficial Xiaomi)** manteniendo intactos `MiuiContacts` (`18.30.00.75`) y `MiuiMms` (`18.0.0.54-gl`).
+* Añadida limpieza automática de caché previa de `PackageManager` (`/data/system/package_cache`) en `customize.sh` para actualizaciones limpias desde versiones anteriores.
+* Auditado y verificado en vivo en `OS4.0.1.0.XOJEUXM` (Android 17 `enforce`): `20/20` permisos privilegiados de `InCallUI` (`65` totales) con `granted=true`, roles `DIALER`/`SMS` asignados a Xiaomi, `4/4` paquetes de Google retirados, `SELinux=Enforcing`, `0` errores `privapp` y `0` crashes.
 
 ### `v1.1-HOS4` (`versionCode=110`)
 * Añadido `service.sh` con guarda de seguridad: verifica que los 3 paquetes Xiaomi (`com.android.contacts`, `com.android.incallui`, `com.android.mms`) estén montados antes de retirar para el usuario `0` las apps de telefonía de Google (`com.google.android.dialer`, `com.google.android.apps.messaging`, `com.google.android.contacts`) y el overlay `com.android.phone.cust.overlay.miui`, y fija automáticamente los roles `DIALER` y `SMS` a Xiaomi.

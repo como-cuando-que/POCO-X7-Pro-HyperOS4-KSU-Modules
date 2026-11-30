@@ -1,6 +1,6 @@
 id=xiaomi_dialer_mms_hos4_eea
 name=Xiaomi Dialer, InCallUI & Messages (HyperOS 4 EEA)
-version=v1.1-HOS4
-versionCode=110
+version=v1.2-HOS4
+versionCode=120
 author=como-cuando-que & Antigravity
-description=Instala Contacts (18.30.00.75), InCallUI (40.01.63) y Messages (18.0.0.54-gl) en /system_ext/priv-app con privapp-permissions para Android 17 (enforce). Al reiniciar retira automaticamente Telefono/Mensajes/Contactos de Google y asigna roles DIALER y SMS a Xiaomi.
+description=Instala Contacts (18.30.00.75), InCallUI (40.01.64) y Messages (18.0.0.54-gl) en /system_ext/priv-app con privapp-permissions para Android 17 (enforce). Al reiniciar retira automaticamente Telefono/Mensajes/Contactos de Google y asigna roles DIALER y SMS a Xiaomi.

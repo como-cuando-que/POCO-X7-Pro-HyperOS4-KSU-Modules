@@ -5,7 +5,20 @@
 * **Module ID:** `xiaomi_dialer_mms_hos4_eea`
 * **Authors:** [`como-cuando-que`](https://github.com/como-cuando-que) & **Antigravity**
 * **Target:** POCO X7 Pro (`rodin_eea`) — HyperOS 4 EEA (`OS4.0.1.0.XOJEUXM`, Android 17 / SDK 37)
-* **Latest Release:** [dialer-v1.1-HOS4](https://github.com/como-cuando-que/POCO-X7-Pro-HyperOS4-KSU-Modules/releases/tag/dialer-v1.1-HOS4)
+* **Latest Release:** [dialer-v1.2-HOS4](https://github.com/como-cuando-que/POCO-X7-Pro-HyperOS4-KSU-Modules/releases/tag/dialer-v1.2-HOS4)
+
+---
+
+## `v1.2-HOS4` (`versionCode=120`)
+
+### What's New & Changes
+* **Updated `MiuiInCallUI` (`com.android.incallui`):** upgraded from `40.01.63` (`6074`) to **`40.01.64` (`6082`, `minSdk=33`, `targetSdk=37`)**, preserving the identical official Xiaomi platform signature (`CN=MIUI, O=Xiaomi`, no `DisableApkVerification` needed). `MiuiContacts` (`18.30.00.75`) and `MiuiMms` (`18.0.0.54-gl`) remain unchanged.
+* **Clean upgrade `package_cache` purge (`customize.sh`):** automatically removes stale cached entries for `MiuiContacts`, `MiuiInCallUI`, and `MiuiMms` in `/data/system/package_cache` on install/upgrade.
+* **Live-verified on `OS4.0.1.0.XOJEUXM` (Android 17 `enforce`):** `20/20` `InCallUI` privileged permissions (`65` total across all 3 apps) `granted=true`, `DIALER`/`SMS` roles set to Xiaomi, `4/4` Google telephony packages removed, `SELinux=Enforcing`, `0` `privapp` errors, and `0` crashes.
+
+### Integrity
+* **File:** `Xiaomi_Dialer_InCallUI_Messages_HOS4_EEA_v1.2-HOS4.zip` (`37,584,202 B`)
+* **SHA-256:** `69e0ebce67469ed7694fb0f49566dc3e35fe5e19b0265b86787229695f8bab8a`
 
 ---
 

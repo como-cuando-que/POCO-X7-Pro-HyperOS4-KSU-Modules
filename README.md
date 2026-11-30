@@ -41,7 +41,7 @@ POCO-X7-Pro-HyperOS4-KSU-Modules/
 
 | # | Módulo (`id`) | Versión | Descarga `.zip` (Releases) | Archivos / Changelog |
 |---:|---|---|---|---|
-| 1 | **Xiaomi Dialer, InCallUI & Messages** (`xiaomi_dialer_mms_hos4_eea`) | `v1.1-HOS4` | [Release `dialer-v1.1-HOS4`](https://github.com/como-cuando-que/POCO-X7-Pro-HyperOS4-KSU-Modules/releases/tag/dialer-v1.1-HOS4) · [`.zip` directo](https://github.com/como-cuando-que/POCO-X7-Pro-HyperOS4-KSU-Modules/releases/download/dialer-v1.1-HOS4/Xiaomi_Dialer_InCallUI_Messages_HOS4_EEA_v1.1-HOS4.zip) | [Carpeta](./Xiaomi_Dialer_InCallUI_Messages_HOS4_EEA/) · [CHANGELOG](./Xiaomi_Dialer_InCallUI_Messages_HOS4_EEA/CHANGELOG.md) |
+| 1 | **Xiaomi Dialer, InCallUI & Messages** (`xiaomi_dialer_mms_hos4_eea`) | `v1.2-HOS4` | [Release `dialer-v1.2-HOS4`](https://github.com/como-cuando-que/POCO-X7-Pro-HyperOS4-KSU-Modules/releases/tag/dialer-v1.2-HOS4) · [`.zip` directo](https://github.com/como-cuando-que/POCO-X7-Pro-HyperOS4-KSU-Modules/releases/download/dialer-v1.2-HOS4/Xiaomi_Dialer_InCallUI_Messages_HOS4_EEA_v1.2-HOS4.zip) | [Carpeta](./Xiaomi_Dialer_InCallUI_Messages_HOS4_EEA/) · [CHANGELOG](./Xiaomi_Dialer_InCallUI_Messages_HOS4_EEA/CHANGELOG.md) |
 | 2 | **HyperOS 4 Flagship Visual Unlock (`rodin`)** (`hos4_flagship_visual_rodin`) | `v1.1` | [Release `visual-v1.1`](https://github.com/como-cuando-que/POCO-X7-Pro-HyperOS4-KSU-Modules/releases/tag/visual-v1.1) · [`.zip` directo](https://github.com/como-cuando-que/POCO-X7-Pro-HyperOS4-KSU-Modules/releases/download/visual-v1.1/HyperOS4_Flagship_Visual_Unlock_rodin_v1.1.zip) | [Carpeta](./HyperOS4_Flagship_Visual_Unlock_rodin/) · [CHANGELOG](./HyperOS4_Flagship_Visual_Unlock_rodin/CHANGELOG.md) |
 | 3 | **HyperOS 4 90Hz Refresh Rate Unlock (`rodin`)** (`hos4_90hz_unlock_rodin`) | `v1.0` | [Release `refresh90hz-v1.0`](https://github.com/como-cuando-que/POCO-X7-Pro-HyperOS4-KSU-Modules/releases/tag/refresh90hz-v1.0) · [`.zip` directo](https://github.com/como-cuando-que/POCO-X7-Pro-HyperOS4-KSU-Modules/releases/download/refresh90hz-v1.0/HyperOS4_90Hz_Unlock_rodin_v1.0.zip) | [Carpeta](./HyperOS4_90Hz_Unlock_rodin/) · [CHANGELOG](./HyperOS4_90Hz_Unlock_rodin/CHANGELOG.md) |
 | 4 | **HyperOS 4 5 Notification Icons (`rodin`)** (`hos4_5_notif_icons_rodin`) | `v1.0` | [Release `notif5icons-v1.0`](https://github.com/como-cuando-que/POCO-X7-Pro-HyperOS4-KSU-Modules/releases/tag/notif5icons-v1.0) · [`.zip` directo](https://github.com/como-cuando-que/POCO-X7-Pro-HyperOS4-KSU-Modules/releases/download/notif5icons-v1.0/HyperOS4_5_Notif_Icons_rodin_v1.0.zip) | [Carpeta](./HyperOS4_5_Notif_Icons_rodin/) · [CHANGELOG](./HyperOS4_5_Notif_Icons_rodin/CHANGELOG.md) |
@@ -54,7 +54,7 @@ Reemplaza de forma segura y 100 % reversible las apps de telefonía de Google po
 
 * **Montaje systemless en `/system_ext/priv-app/`** *(requiere «Desmontar módulos por defecto» desactivado + Hybrid Mount; **no** requiere `DisableApkVerification`)*:
   * `MiuiContacts` (`com.android.contacts` `18.30.00.75`)
-  * `MiuiInCallUI` (`com.android.incallui` `40.01.63` con grabación de llamadas)
+  * `MiuiInCallUI` (`com.android.incallui` `40.01.64` con grabación de llamadas)
   * `MiuiMms` (`com.android.mms` `18.0.0.54-gl`)
 * **Permisos Android 17 (`enforce`):** incluye `privapp-permissions-xiaomi-dialer-eea.xml` con los **65 permisos `signature|privileged`** (`0` errores de `privapp`).
 * **Automatización con guarda de seguridad (`service.sh`):** al finalizar el arranque verifica primero que los 3 paquetes Xiaomi montaron correctamente; solo entonces retira para el usuario `0` `com.google.android.dialer`, `com.google.android.apps.messaging`, `com.google.android.contacts` y `com.android.phone.cust.overlay.miui`, y fija automáticamente los roles `DIALER` y `SMS` a Xiaomi.
@@ -125,7 +125,7 @@ Desinstala el módulo desde **KernelSU Next → Módulos** y reinicia. Los 4 mó
 
 | Archivo (Releases) | Tamaño | SHA-256 |
 |---|---:|---|
-| `Xiaomi_Dialer_InCallUI_Messages_HOS4_EEA_v1.1-HOS4.zip` | `37,597,246 B` | `0419145917c2e24d06e1e4f2d4630e17998ddf1f80cf663288ea0675c9743d20` |
+| `Xiaomi_Dialer_InCallUI_Messages_HOS4_EEA_v1.2-HOS4.zip` | `37,584,202 B` | `69e0ebce67469ed7694fb0f49566dc3e35fe5e19b0265b86787229695f8bab8a` |
 | `HyperOS4_Flagship_Visual_Unlock_rodin_v1.1.zip` | `2,954 B` | `edf24fd5a9dd38a0e923b847617926595bc13288a94c25e122ef397590c36611` |
 | `HyperOS4_90Hz_Unlock_rodin_v1.0.zip` | `2,620 B` | `05d75db2326b956d1ede734460e54a96c14b2c06326c1ace36e4f4c0ad7cb00a` |
 | `HyperOS4_5_Notif_Icons_rodin_v1.0.zip` | `9,083 B` | `e13f42561b4ec026780102884b9d7e1d04d501bbe98898c4d45d2376786165d2` |
