@@ -73,8 +73,8 @@ Unlocks the native flagship visual engine already compiled inside HyperOS 4 EEA 
   * **Liquid Glass / Bionic Material** (`persist.sys.bionic_material_supported=true`): native GPU refraction (`drawRectMiGlass` in `libhwui.so`) + **Classic / Transparent** material style picker in Settings.
   * **HyperOS 4 visual release** (`persist.sys.advanced_visual_release=5`): enables `GlassBloom`, `MiBloomStroke`, `MiColorAdjust`, Control Center `MiBackgroundStyle` v5, *Boost Blur*, and curved popup animations.
 * **Safe Level 2 — Computility-gated features (RAM & kernel untouched):**
-  * `persist.sys.computility.cpulevel=5` & `gpulevel=5` (`HIGH`): enables the animated **AGSL GPU music shader** in the media player / Super Island.
-  * `persist.sys.computilityV2.gpulevel=3` & `devicelevel=3` (`HIGH_V2`): unlocks **lockscreen Variable Fonts**, smooth **freeform window rotation animations**, MediaTek high-tier `bloom_stroke` shader profile, and up to **20 lockscreen notifications**.
+  * `persist.sys.computility.cpulevel=5` & `gpulevel=5` (`HIGH`): enables the animated **AGSL GPU music shader** in the media player / Super Island and unlocks the 3rd option (**Stacked**) in the launcher's `getRecentsLayoutStyleNums` check.
+  * `persist.sys.computilityV2.gpulevel=3` & `devicelevel=3` (`HIGH_V2`): natively unlocks **Stacked Recents (`task_stack_view_layout_style = 2`) directly on stock POCO Launcher (`8.01.02.9248`)** without patching the APK, alongside **lockscreen Variable Fonts**, smooth **freeform window rotation animations**, MediaTek high-tier `bloom_stroke` shader profile, and up to **20 lockscreen notifications**.
   * **Left stock:** `persist.sys.computilityV2.cpulevel` stays at stock `2` (`UnifiedMemoryUtils` / RAM / ZRAM untouched), and freeform HWUI shadows remain stock (`false`).
 * **Zero-trace uninstall (`uninstall.sh`):** removes any persistent keys written by the system/launcher and clears `background_blur_enable`, `material_style`, and `material_style_selected` from `Settings.Secure` after reboot.
 
@@ -112,7 +112,7 @@ Replaces the status bar notification icon limit options (`None / 1 / 3`) with **
 1. Download the module `.zip` from **[GitHub Releases](https://github.com/como-cuando-que/POCO-X7-Pro-HyperOS4-KSU-Modules/releases)** and copy it to your phone (e.g., `/sdcard/Documents/`).
 2. *(For **Xiaomi Dialer**, **90Hz Refresh Rate Unlock**, and **5 Notification Icons**)* Make sure **Unmount modules by default** is disabled in **KernelSU Next → Settings** and the **[Hybrid Mount](https://github.com/Hybrid-Mount/meta-hybrid_mount)** metamodule is installed and rebooted.
 3. Open **KernelSU Next → Modules → Install**, select the `.zip`, and **reboot** your phone.
-4. *(If installing **Flagship Visual Unlock**)* Open *Settings → Display & brightness → Advanced textures* to switch between **Transparent (Liquid Glass)** and **Classic**.
+4. *(If installing **Flagship Visual Unlock**)* Open *Settings → Display & brightness → Advanced textures* to switch between **Transparent (Liquid Glass)** and **Classic**, and *Settings → Home screen → Arrange items in Recents* to enable **Stacked** natively even on **stock POCO Launcher**.
 5. *(If installing **90Hz Refresh Rate Unlock**)* Open *Settings → Display & brightness → Refresh rate → Custom* to choose between **60 / 90 / 120 Hz**.
 6. *(If installing **5 Notification Icons**)* Open *Settings → Notifications & status bar → Customize icon display* to choose between **1 / 3 / 5 icons**.
 

@@ -17,7 +17,7 @@
 * **Metadatos, autoría y empaquetado:**
   * Corregidas la descripción de `module.prop` y la salida de `customize.sh` para reflejar exactamente las **8 propiedades activas** (sin referencias a `AssisRThread` ni a sombras HWUI).
   * Autor actualizado a `como-cuando-que & Antigravity` en `module.prop` y nombre versionado (`HyperOS4_Flagship_Visual_Unlock_rodin_v1.1.zip`).
-* **Verificado en dispositivo (`OS4.0.1.0.XOJEUXM`):** `isBionicsEnabled=true`, `blurFeatureSupportedOnDevice=true`, `computilityLevel=2025-5`, `computilityV2.cpulevel=2` (stock), `SELinux=Enforcing`, `FATAL_CRASHES=0`, `GLASS_FAILS=0`.
+* **Verificado en dispositivo (`OS4.0.1.0.XOJEUXM`):** `isBionicsEnabled=true`, `blurFeatureSupportedOnDevice=true`, `computilityLevel=2025-5`, `computilityV2.cpulevel=2` (stock), **Recientes Apilados (`task_stack_view_layout_style = 2`) desbloqueados nativamente en POCO Launcher stock (`8.01.02.9248`)**, `SELinux=Enforcing`, `FATAL_CRASHES=0`, `GLASS_FAILS=0`.
 
 ### Integridad
 * **Archivo:** `HyperOS4_Flagship_Visual_Unlock_rodin_v1.1.zip` (`2,954 B`)

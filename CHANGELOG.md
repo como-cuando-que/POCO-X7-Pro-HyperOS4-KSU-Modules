@@ -34,7 +34,7 @@
 * Eliminada `persist.sys.device.freeform_hwui_shadow_supported` de `post-fs-data.sh` (mantiene las ventanas flotantes sin sombras HWUI extra, stock `false`).
 * Mejorado `uninstall.sh`: añadida la limpieza de `persist.sys.background_blur_setting` en `/data/property/persistent_properties` (generada por el launcher al activar el modo), junto con el resto de claves visuales y `Settings.Secure`.
 * Actualizadas la descripción en `module.prop`, salida de `customize.sh`, autoría (`como-cuando-que & Antigravity`) y nombre versionado (`HyperOS4_Flagship_Visual_Unlock_rodin_v1.1.zip`) para reflejar con exactitud las 8 propiedades activas.
-* Verificado post-reinicio en `OS4.0.1.0.XOJEUXM`: `isBionicsEnabled=true`, `computilityLevel=2025-5`, `SELinux=Enforcing`, `FATAL_CRASHES=0`, `GLASS_FAILS=0`.
+* Verificado post-reinicio en `OS4.0.1.0.XOJEUXM`: `isBionicsEnabled=true`, `computilityLevel=2025-5`, **Recientes Apilados (`task_stack_view_layout_style = 2`) desbloqueados nativamente en POCO Launcher stock (`8.01.02.9248`)**, `SELinux=Enforcing`, `FATAL_CRASHES=0`, `GLASS_FAILS=0`.
 
 ### `v1.0` (`versionCode=100`)
 * Lanzamiento inicial para POCO X7 Pro (`rodin_eea`) en HyperOS 4 EEA (`OS4.0.1.0.XOJEUXM`, Android 17).

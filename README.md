@@ -73,8 +73,8 @@ Desbloquea el motor visual completo de gama alta ya compilado de fábrica en Hyp
   * **Vidrio Líquido / *Bionic Material*** (`persist.sys.bionic_material_supported=true`): refracción GPU real (`drawRectMiGlass` en `libhwui.so`) + selector nativo **Clásico / Transparente** en Ajustes.
   * **Generación visual HyperOS 4** (`persist.sys.advanced_visual_release=5`): habilita `GlassBloom`, `MiBloomStroke`, `MiColorAdjust`, `MiBackgroundStyle` v5 en Centro de Control, *Boost Blur* y animaciones curvas de menús emergentes.
 * **Nivel 2 seguro — Funciones capadas por *Computility* (RAM y kernel intactos):**
-  * `persist.sys.computility.cpulevel=5` y `gpulevel=5` (`HIGH`): activa el **shader GPU AGSL animado** en el reproductor de música / Super Isla.
-  * `persist.sys.computilityV2.gpulevel=3` y `devicelevel=3` (`HIGH_V2`): desbloquea **fuentes variables (*Variable Font*)** en el reloj de bloqueo, **animación fluida al rotar ventanas flotantes**, perfil `bloom_stroke` para MediaTek gama alta y hasta **20 notificaciones** en pantalla de bloqueo.
+  * `persist.sys.computility.cpulevel=5` y `gpulevel=5` (`HIGH`): activa el **shader GPU AGSL animado** en el reproductor de música / Super Isla y desbloquea la 3.ª opción (**Apilado**) en `getRecentsLayoutStyleNums` del launcher.
+  * `persist.sys.computilityV2.gpulevel=3` y `devicelevel=3` (`HIGH_V2`): desbloquea de forma nativa los **Recientes Apilados (*Stacked Recents*, `task_stack_view_layout_style = 2`) en POCO Launcher stock (`8.01.02.9248`)** sin modificar el APK, además de **fuentes variables (*Variable Font*)** en el reloj de bloqueo, **animación fluida al rotar ventanas flotantes**, perfil `bloom_stroke` para MediaTek gama alta y hasta **20 notificaciones** en pantalla de bloqueo.
   * **Intactos de fábrica:** `persist.sys.computilityV2.cpulevel` se mantiene en `2` (sin alterar `UnifiedMemoryUtils` ni RAM/ZRAM) y las sombras HWUI de ventanas flotantes permanecen en stock (`false`).
 * **Desinstalación sin rastros (`uninstall.sh`):** elimina las entradas persistentes escritas por el sistema/launcher y limpia `background_blur_enable`, `material_style` y `material_style_selected` en `Settings.Secure` tras reiniciar.
 
@@ -112,7 +112,7 @@ Reemplaza las opciones del límite de iconos de notificación en la barra de est
 1. Descarga el `.zip` del módulo desde **[GitHub Releases](https://github.com/como-cuando-que/POCO-X7-Pro-HyperOS4-KSU-Modules/releases)** y cópialo a tu teléfono (por ejemplo, a `/sdcard/Documents/`).
 2. *(Para **Xiaomi Dialer**, **90Hz Refresh Rate Unlock** y **5 Notification Icons**)* Verifica que en **KernelSU Next → Ajustes** tengas desactivada la opción **Desmontar módulos por defecto** y el metamódulo **[Hybrid Mount](https://github.com/Hybrid-Mount/meta-hybrid_mount)** instalado y reiniciado.
 3. Abre **KernelSU Next → Módulos → Instalar**, selecciona el `.zip` y **reinicia** el teléfono.
-4. *(Si instalaste **Flagship Visual Unlock**)* Ve a *Ajustes → Pantalla y brillo → Texturas avanzadas* para alternar entre **Transparente (Vidrio Líquido)** y **Clásico**.
+4. *(Si instalaste **Flagship Visual Unlock**)* Ve a *Ajustes → Pantalla y brillo → Texturas avanzadas* para alternar entre **Transparente (Vidrio Líquido)** y **Clásico**, y a *Ajustes → Pantalla de inicio → Organizar elementos en Recientes* para activar la vista **Apilado** de forma nativa incluso en **POCO Launcher stock**.
 5. *(Si instalaste **90Hz Refresh Rate Unlock**)* Ve a *Ajustes → Pantalla y brillo → Frecuencia de actualización → Personalizada* para elegir entre **60 / 90 / 120 Hz**.
 6. *(Si instalaste **5 Notification Icons**)* Ve a *Ajustes → Notificaciones y barra de estado → Personalizar visualización de los iconos* para elegir entre **1 / 3 / 5 iconos**.
 
