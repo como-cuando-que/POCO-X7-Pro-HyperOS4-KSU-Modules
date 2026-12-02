@@ -1,0 +1,6 @@
+id=hos4_sorry_google_placeholders
+name=HyperOS 4 Sorry Google Placeholders (v6.7)
+version=v1.0
+versionCode=100
+author=como-cuando-que & Antigravity (APKs by rushiranpise/sorry-google)
+description=Reemplaza Android Developer Verifier (/product/priv-app) y sustituye Android System SafetyCore y Key Verifier por los 3 placeholders vacios de rushiranpise/sorry-google v6.7 (versionCode 99999, 0 permisos). 100% reversible al desinstalar.

@@ -72,3 +72,17 @@
 * Lightweight static RRO overlay (`/product/overlay/HyperOS4NotifIcons5Overlay.apk`, 77 native locales) targeting `com.android.settings` that replaces the notification icon limit options (`None / 1 / 3`) with **`1 icon` / `3 icons` / `5 icons`** (`["1", "3", "5"]`) without modifying `Settings.apk` or `MiuiSystemUI.apk`.
 * Live-verified on `OS4.0.1.0.XOJEUXM`: `STATE_ENABLED` (`mPriority=61`), `iconLimit=5` active in `MiuiSystemUI`, `SELinux=Enforcing`, `0` crashes.
 * Clean uninstallation (`uninstall.sh`): clears `package_cache` and automatically restores `3` on next boot if `5` was active.
+
+---
+
+## 5. HyperOS 4 Sorry Google Placeholders (`v6.7`)
+
+* **ID:** `hos4_sorry_google_placeholders`
+* **Latest Release:** [sorrygoogle-v1.0](https://github.com/como-cuando-que/POCO-X7-Pro-HyperOS4-KSU-Modules/releases/tag/sorrygoogle-v1.0) · **Files:** [Folder](./HyperOS4_SorryGoogle_Placeholders_rodin/) · **Details:** [CHANGELOG.en.md](./HyperOS4_SorryGoogle_Placeholders_rodin/CHANGELOG.en.md)
+
+### `v1.0` (`versionCode=100`)
+* Initial release for POCO X7 Pro (`rodin_eea`) on HyperOS 4 EEA (`OS4.0.1.0.XOJEUXM`, Android 17), bundling all **3 empty placeholder APKs** from [`rushiranpise/sorry-google` **v6.7**](https://github.com/rushiranpise/sorry-google/releases/tag/v6.7) (`versionName=6.7`, `versionCode=99999`, `hasCode=false`, `0` permissions):
+  * `com.google.android.verifier` (`/product/priv-app/AndroidDeveloperVerifier/`): removes any active Google Play update in `/data/app/` (`uninstall-system-updates`), clears `package_cache`/`dalvik-cache`, and mounts the placeholder via OverlayFS (`Hybrid Mount`, with automatic `mount --bind` fallback in `post-fs-data.sh` when no metamodule/Magisk is installed).
+  * `com.google.android.safetycore` & `com.google.android.contactkeys` (`/data/app/`): automatically uninstalls any real Google-signed build and installs the `v6.7` (`vc=99999`) placeholders, with SHA-256 verification/self-healing in `service.sh`.
+* Live-verified on `OS4.0.1.0.XOJEUXM`: all 3 packages active at `v6.7` (`vc=99999`, exact SHA-256 match), `Hybrid Mount` in `overlay` mode (`is_mounted=true`, `mount_error=null`), `SELinux=Enforcing`, `0` running processes, `0` `privapp` errors, `0` crashes, and `0` tombstones.
+* Clean uninstallation (`uninstall.sh`): clears caches/data for `AndroidDeveloperVerifier` (restoring the stock `/product/priv-app/` APK) and removes user-space placeholders (`safetycore` & `contactkeys`) only if their SHA-256 still matches `sorry-google v6.7`.
