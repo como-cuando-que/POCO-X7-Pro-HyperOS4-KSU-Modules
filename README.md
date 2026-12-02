@@ -30,7 +30,8 @@ POCO-X7-Pro-HyperOS4-KSU-Modules/
 ├── HyperOS4_Flagship_Visual_Unlock_rodin/           # Archivos sin comprimir + CHANGELOG (ES/EN)
 ├── HyperOS4_90Hz_Unlock_rodin/                      # Archivos sin comprimir + CHANGELOG (ES/EN)
 ├── HyperOS4_5_Notif_Icons_rodin/                    # Archivos sin comprimir + CHANGELOG (ES/EN)
-└── HyperOS4_SorryGoogle_Placeholders_rodin/         # Archivos sin comprimir + CHANGELOG (ES/EN)
+├── HyperOS4_SorryGoogle_Placeholders_rodin/         # Archivos sin comprimir + CHANGELOG (ES/EN)
+└── HyperOS4_Official_Launcher_rodin/                # Archivos sin comprimir + CHANGELOG (ES/EN)
 ```
 
 > [!NOTE]
@@ -47,6 +48,7 @@ POCO-X7-Pro-HyperOS4-KSU-Modules/
 | 3 | **HyperOS 4 90Hz Refresh Rate Unlock (`rodin`)** (`hos4_90hz_unlock_rodin`) | `v1.0` | [Release `refresh90hz-v1.0`](https://github.com/como-cuando-que/POCO-X7-Pro-HyperOS4-KSU-Modules/releases/tag/refresh90hz-v1.0) · [`.zip` directo](https://github.com/como-cuando-que/POCO-X7-Pro-HyperOS4-KSU-Modules/releases/download/refresh90hz-v1.0/HyperOS4_90Hz_Unlock_rodin_v1.0.zip) | [Carpeta](./HyperOS4_90Hz_Unlock_rodin/) · [CHANGELOG](./HyperOS4_90Hz_Unlock_rodin/CHANGELOG.md) |
 | 4 | **HyperOS 4 5 Notification Icons (`rodin`)** (`hos4_5_notif_icons_rodin`) | `v1.0` | [Release `notif5icons-v1.0`](https://github.com/como-cuando-que/POCO-X7-Pro-HyperOS4-KSU-Modules/releases/tag/notif5icons-v1.0) · [`.zip` directo](https://github.com/como-cuando-que/POCO-X7-Pro-HyperOS4-KSU-Modules/releases/download/notif5icons-v1.0/HyperOS4_5_Notif_Icons_rodin_v1.0.zip) | [Carpeta](./HyperOS4_5_Notif_Icons_rodin/) · [CHANGELOG](./HyperOS4_5_Notif_Icons_rodin/CHANGELOG.md) |
 | 5 | **HyperOS 4 Sorry Google Placeholders (`v6.7`)** (`hos4_sorry_google_placeholders`) | `v1.0` | [Release `sorrygoogle-v1.0`](https://github.com/como-cuando-que/POCO-X7-Pro-HyperOS4-KSU-Modules/releases/tag/sorrygoogle-v1.0) · [`.zip` directo](https://github.com/como-cuando-que/POCO-X7-Pro-HyperOS4-KSU-Modules/releases/download/sorrygoogle-v1.0/HyperOS4_SorryGoogle_Placeholders_rodin_v1.0.zip) | [Carpeta](./HyperOS4_SorryGoogle_Placeholders_rodin/) · [CHANGELOG](./HyperOS4_SorryGoogle_Placeholders_rodin/CHANGELOG.md) |
+| 6 | **HyperOS 4 Official Launcher for POCO (`rodin`)** (`hos4_official_launcher_rodin`) | `v1.0` | [Release `launcher-v1.0`](https://github.com/como-cuando-que/POCO-X7-Pro-HyperOS4-KSU-Modules/releases/tag/launcher-v1.0) · [`.zip` directo](https://github.com/como-cuando-que/POCO-X7-Pro-HyperOS4-KSU-Modules/releases/download/launcher-v1.0/HyperOS4_Official_Launcher_rodin_v1.0.zip) | [Carpeta](./HyperOS4_Official_Launcher_rodin/) · [CHANGELOG](./HyperOS4_Official_Launcher_rodin/CHANGELOG.md) |
 
 ---
 
@@ -121,22 +123,35 @@ Unifica en un único módulo reversible los **3 APKs placeholder vacíos** de **
 
 ---
 
-## 6. Cómo instalar y desinstalar
+## 6. HyperOS 4 Official Launcher for POCO (`rodin`)
+
+Reemplaza de forma segura y 100 % reversible POCO Launcher (`com.mi.android.globallauncher`) por **HyperOS 4 Launcher oficial firmado por Xiaomi sin modificar** (`com.miui.home` **`RELEASE-8.01.03.330-261102-11241730-R`**) en dispositivos POCO con HyperOS 4 *(no instalar simultáneamente con otros mods de launcher como `hyperos_rust_launcher_mod`)*.
+
+* **APK oficial con firma de plataforma Xiaomi:** montado en `/product/priv-app/MiuiHome/MiuiHome.apk` (`hyperos.rustruntime.v5`, idiomas español/inglés/chino; requiere «Desmontar módulos por defecto» desactivado + Hybrid Mount; **no** requiere `DisableApkVerification`).
+* **Compatibilidad nativa en POCO:** fija `ro.miui.product.home=com.miui.home` en `system.prop`, oculta `/product/priv-app/MiLauncherGlobal` mediante whiteout no destructivo (`.remove` en Hybrid Mount / `mknod c 0 0` en OverlayFS) y retira cualquier actualización previa de POCO Launcher en `/data/app/`.
+* **Permisos Android 17 (`enforce`):** incluye `privapp-permissions-com.miui.home.xml` con los **42 permisos privilegiados** verificados en vivo (`36` activos incluidos `FINDER_ACCESS` y `MIUI_FREEFORM_WINDOW`, más `6` opcionales; `0` errores `privapp`).
+* **Reversión limpia (`uninstall.sh`):** limpia `package_cache` y devuelve automáticamente el rol `HOME` a POCO Launcher (`com.mi.android.globallauncher`) al reiniciar.
+
+📂 **Archivos y cambios:** [Carpeta del módulo](./HyperOS4_Official_Launcher_rodin/) · [CHANGELOG.md](./HyperOS4_Official_Launcher_rodin/CHANGELOG.md)
+
+---
+
+## 7. Cómo instalar y desinstalar
 
 ### Instalación
 1. Descarga el `.zip` del módulo desde **[GitHub Releases](https://github.com/como-cuando-que/POCO-X7-Pro-HyperOS4-KSU-Modules/releases)** y cópialo a tu teléfono (por ejemplo, a `/sdcard/Documents/`).
-2. *(Para **Xiaomi Dialer**, **90Hz Refresh Rate Unlock**, **5 Notification Icons** y montaje OverlayFS de **Sorry Google Placeholders**)* Verifica que en **KernelSU Next → Ajustes** tengas desactivada la opción **Desmontar módulos por defecto** y el metamódulo **[Hybrid Mount](https://github.com/Hybrid-Mount/meta-hybrid_mount)** instalado y reiniciado.
+2. *(Para **Xiaomi Dialer**, **90Hz Refresh Rate Unlock**, **5 Notification Icons**, **Official Launcher for POCO** y montaje OverlayFS de **Sorry Google Placeholders**)* Verifica que en **KernelSU Next → Ajustes** tengas desactivada la opción **Desmontar módulos por defecto** y el metamódulo **[Hybrid Mount](https://github.com/Hybrid-Mount/meta-hybrid_mount)** instalado y reiniciado.
 3. Abre **KernelSU Next → Módulos → Instalar**, selecciona el `.zip` y **reinicia** el teléfono.
 4. *(Si instalaste **Flagship Visual Unlock**)* Ve a *Ajustes → Pantalla y brillo → Texturas avanzadas* para alternar entre **Transparente (Vidrio Líquido)** y **Clásico**, y a *Ajustes → Pantalla de inicio → Organizar elementos en Recientes* para activar la vista **Apilado** de forma nativa incluso en **POCO Launcher stock**.
 5. *(Si instalaste **90Hz Refresh Rate Unlock**)* Ve a *Ajustes → Pantalla y brillo → Frecuencia de actualización → Personalizada* para elegir entre **60 / 90 / 120 Hz**.
 6. *(Si instalaste **5 Notification Icons**)* Ve a *Ajustes → Notificaciones y barra de estado → Personalizar visualización de los iconos* para elegir entre **1 / 3 / 5 iconos**.
 
 ### Desinstalación
-Desinstala el módulo desde **KernelSU Next → Módulos** y reinicia. Los 5 módulos incluyen `uninstall.sh` para restaurar automáticamente el estado stock.
+Desinstala el módulo desde **KernelSU Next → Módulos** y reinicia. Los 6 módulos incluyen `uninstall.sh` para restaurar automáticamente el estado stock.
 
 ---
 
-## 7. Integridad (SHA-256)
+## 8. Integridad (SHA-256)
 
 | Archivo (Releases) | Tamaño | SHA-256 |
 |---|---:|---|
@@ -145,3 +160,4 @@ Desinstala el módulo desde **KernelSU Next → Módulos** y reinicia. Los 5 mó
 | `HyperOS4_90Hz_Unlock_rodin_v1.0.zip` | `2,620 B` | `05d75db2326b956d1ede734460e54a96c14b2c06326c1ace36e4f4c0ad7cb00a` |
 | `HyperOS4_5_Notif_Icons_rodin_v1.0.zip` | `9,083 B` | `e13f42561b4ec026780102884b9d7e1d04d501bbe98898c4d45d2376786165d2` |
 | `HyperOS4_SorryGoogle_Placeholders_rodin_v1.0.zip` | `370,531 B` | `27464c04c35075d30a6d9f341c69e1ce0e5a94eda0c8bda19acf51c22ca26dca` |
+| `HyperOS4_Official_Launcher_rodin_v1.0.zip` | `29,097,558 B` | `f929ff3326e24907a125b8279366f3fbe91a9ed952c8fd18a2841aa3e8efe005` |

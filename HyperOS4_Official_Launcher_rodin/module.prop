@@ -1,0 +1,6 @@
+id=hos4_official_launcher_rodin
+name=HyperOS 4 Official Launcher for POCO (rodin)
+version=v1.0
+versionCode=100
+author=como-cuando-que & Antigravity (Official Xiaomi APK)
+description=Reemplaza POCO Launcher por HyperOS 4 Launcher oficial firmado por Xiaomi (com.miui.home RELEASE-8.01.03.330, sin modificar, no requiere DisableApkVerification). Incluye whiteout no destructivo de MiLauncherGlobal, ro.miui.product.home=com.miui.home y 42 privapp-permissions para Android 17 (enforce). 100% reversible al desinstalar.

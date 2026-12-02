@@ -86,3 +86,16 @@
   * `com.google.android.safetycore` y `com.google.android.contactkeys` (`/data/app/`): desinstala automáticamente cualquier versión real de Google e instala los placeholders `v6.7` (`vc=99999`), con verificación/autorreparación por SHA-256 en `service.sh`.
 * Verificado en vivo en `OS4.0.1.0.XOJEUXM`: los 3 paquetes activos en `v6.7` (`vc=99999`, SHA-256 exacto), `Hybrid Mount` en modo `overlay` (`is_mounted=true`, `mount_error=null`), `SELinux=Enforcing`, `0` procesos activos, `0` errores `privapp`, `0` crashes y `0` tombstones.
 * Desinstalación limpia (`uninstall.sh`): limpia cachés/datos de `AndroidDeveloperVerifier` (restaurando el APK original de `/product/priv-app/`) y retira los placeholders de usuario (`safetycore` y `contactkeys`) solo si siguen teniendo el SHA-256 de `sorry-google v6.7`.
+
+---
+
+## 6. HyperOS 4 Official Launcher for POCO (`rodin`)
+
+* **ID:** `hos4_official_launcher_rodin`
+* **Release actual:** [launcher-v1.0](https://github.com/como-cuando-que/POCO-X7-Pro-HyperOS4-KSU-Modules/releases/tag/launcher-v1.0) · **Archivos:** [Carpeta](./HyperOS4_Official_Launcher_rodin/) · **Detalle:** [CHANGELOG.md](./HyperOS4_Official_Launcher_rodin/CHANGELOG.md)
+
+### `v1.0` (`versionCode=100`)
+* Lanzamiento inicial para POCO X7 Pro (`rodin_eea`) en HyperOS 4 EEA (`OS4.0.1.0.XOJEUXM`, Android 17), reemplazando POCO Launcher por **HyperOS 4 Launcher oficial firmado por Xiaomi sin modificar** (`com.miui.home` **`RELEASE-8.01.03.330-261102-11241730-R`**, `hyperos.rustruntime.v5`, sin requerir `DisableApkVerification`).
+* Incluye `system.prop` (`ro.miui.product.home=com.miui.home`), whiteout no destructivo de `/product/priv-app/MiLauncherGlobal` (`.remove` en Hybrid Mount / `mknod c 0 0` en OverlayFS), `42` `privapp-permissions` para Android 17 (`enforce`) incluidos `FINDER_ACCESS` y `MIUI_FREEFORM_WINDOW`, detección de conflictos y limpieza de `package_cache`.
+* Verificado en vivo en `OS4.0.1.0.XOJEUXM`: `HOME = com.miui.home`, `/product/priv-app/MiLauncherGlobal` oculto, `78` permisos concedidos (`0` privilegiados/firma denegados), `Hybrid Mount` en modo `overlay` (`is_mounted=true`, `mount_error=null`), `SELinux=Enforcing`, `0` errores `privapp`, `0` crashes y `0` tombstones.
+* Desinstalación limpia (`uninstall.sh`): limpia `package_cache` y restaura automáticamente el rol `HOME` a POCO Launcher (`com.mi.android.globallauncher`) tras reiniciar.
