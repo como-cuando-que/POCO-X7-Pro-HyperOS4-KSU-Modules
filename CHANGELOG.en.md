@@ -99,3 +99,15 @@
 * Includes `system.prop` (`ro.miui.product.home=com.miui.home`), non-destructive whiteout for `/product/priv-app/MiLauncherGlobal` (`.remove` on Hybrid Mount / `mknod c 0 0` on OverlayFS), `42` Android 17 (`enforce`) `privapp-permissions` including `FINDER_ACCESS` and `MIUI_FREEFORM_WINDOW`, conflict detection, and `package_cache` cleanup.
 * Live-verified on `OS4.0.1.0.XOJEUXM`: `HOME = com.miui.home`, `/product/priv-app/MiLauncherGlobal` hidden, `78` permissions granted (`0` privileged/signature permissions denied), `Hybrid Mount` in `overlay` mode (`is_mounted=true`, `mount_error=null`), `SELinux=Enforcing`, `0` `privapp` errors, `0` crashes, and `0` tombstones.
 * Clean uninstallation (`uninstall.sh`): purges `package_cache` and automatically restores the `HOME` role to POCO Launcher (`com.mi.android.globallauncher`) on reboot.
+
+---
+
+## 7. HyperOS 4 Launcher Mod (Rust/Flutter) `[POCO Fix]`
+
+* **ID:** `hyperos_rust_launcher_mod`
+* **Original Author:** **🅺🅰🆂🅷🅸 / Mods Center** ([GitLab](https://gitlab.com/mods-center/HyperOS-Rust-Launcher-Mod)) · **POCO Fix:** `como-cuando-que` & **Antigravity**
+* **Latest Release:** [rustlauncher-v1.4-poco](https://github.com/como-cuando-que/POCO-X7-Pro-HyperOS4-KSU-Modules/releases/tag/rustlauncher-v1.4-poco) · **Files:** [Folder](./HyperOS4_RustLauncherMod_POCO_Fix/) · **Details:** [CHANGELOG.en.md](./HyperOS4_RustLauncherMod_POCO_Fix/CHANGELOG.en.md)
+
+### `v1.4-poco` (`versionCode=6`)
+* Integrates the automatic POCO compatibility fix directly into upstream `v1.4` by **🅺🅰🆂🅷🅸 / Mods Center** without altering its binaries: automatic POCO detection, conflict guard against `hos4_official_launcher_rodin`, `system.prop` (`ro.miui.product.home=com.miui.home`), non-destructive `MiLauncherGlobal` whiteout (`.remove` on Hybrid Mount / `mknod c 0 0` on OverlayFS), Android 17 (`enforce`) `FINDER_ACCESS` & `MIUI_FREEFORM_WINDOW` permissions, `package_cache` cleanup, and automatic `HOME` role handling on install/uninstall.
+* Recommended to pair with **[HyperOS App Vault (`mods-center/HyperOS-App-Vault`)](https://gitlab.com/mods-center/HyperOS-App-Vault)** (selecting `MIUI App Vault` in `HyperLauncherExt`) if you want Super Widgets.

@@ -1,0 +1,6 @@
+id=hyperos_rust_launcher_mod
+name=HyperOS 4 Launcher Mod (Rust/Flutter) [POCO Fix]
+version=v1.4-poco
+versionCode=6
+author=🅺🅰🆂🅷🅸 (POCO Fix: como-cuando-que & Antigravity)
+description=Patched HyperOS 4 launcher (native Dock, soft glass, search app, icons, widgets/App Vault MIUI, recents) + HyperLauncherExt + built-in POCO Fix (system.prop, MiLauncherGlobal whiteout & Android 17 FINDER_ACCESS). Original: https://gitlab.com/mods-center/HyperOS-Rust-Launcher-Mod | Telegram: https://t.me/kashis_cringey_stuffs

@@ -31,7 +31,8 @@ POCO-X7-Pro-HyperOS4-KSU-Modules/
 ├── HyperOS4_90Hz_Unlock_rodin/                      # Uncompressed files + CHANGELOG (ES/EN)
 ├── HyperOS4_5_Notif_Icons_rodin/                    # Uncompressed files + CHANGELOG (ES/EN)
 ├── HyperOS4_SorryGoogle_Placeholders_rodin/         # Uncompressed files + CHANGELOG (ES/EN)
-└── HyperOS4_Official_Launcher_rodin/                # Uncompressed files + CHANGELOG (ES/EN)
+├── HyperOS4_Official_Launcher_rodin/                # Uncompressed files + CHANGELOG (ES/EN)
+└── HyperOS4_RustLauncherMod_POCO_Fix/               # Uncompressed files + CHANGELOG (ES/EN)
 ```
 
 > [!NOTE]
@@ -49,6 +50,7 @@ POCO-X7-Pro-HyperOS4-KSU-Modules/
 | 4 | **HyperOS 4 5 Notification Icons (`rodin`)** (`hos4_5_notif_icons_rodin`) | `v1.0` | [Release `notif5icons-v1.0`](https://github.com/como-cuando-que/POCO-X7-Pro-HyperOS4-KSU-Modules/releases/tag/notif5icons-v1.0) · [Direct `.zip`](https://github.com/como-cuando-que/POCO-X7-Pro-HyperOS4-KSU-Modules/releases/download/notif5icons-v1.0/HyperOS4_5_Notif_Icons_rodin_v1.0.zip) | [Folder](./HyperOS4_5_Notif_Icons_rodin/) · [CHANGELOG](./HyperOS4_5_Notif_Icons_rodin/CHANGELOG.en.md) |
 | 5 | **HyperOS 4 Sorry Google Placeholders (`v6.7`)** (`hos4_sorry_google_placeholders`) | `v1.0` | [Release `sorrygoogle-v1.0`](https://github.com/como-cuando-que/POCO-X7-Pro-HyperOS4-KSU-Modules/releases/tag/sorrygoogle-v1.0) · [Direct `.zip`](https://github.com/como-cuando-que/POCO-X7-Pro-HyperOS4-KSU-Modules/releases/download/sorrygoogle-v1.0/HyperOS4_SorryGoogle_Placeholders_rodin_v1.0.zip) | [Folder](./HyperOS4_SorryGoogle_Placeholders_rodin/) · [CHANGELOG](./HyperOS4_SorryGoogle_Placeholders_rodin/CHANGELOG.en.md) |
 | 6 | **HyperOS 4 Official Launcher for POCO (`rodin`)** (`hos4_official_launcher_rodin`) | `v1.0` | [Release `launcher-v1.0`](https://github.com/como-cuando-que/POCO-X7-Pro-HyperOS4-KSU-Modules/releases/tag/launcher-v1.0) · [Direct `.zip`](https://github.com/como-cuando-que/POCO-X7-Pro-HyperOS4-KSU-Modules/releases/download/launcher-v1.0/HyperOS4_Official_Launcher_rodin_v1.0.zip) | [Folder](./HyperOS4_Official_Launcher_rodin/) · [CHANGELOG](./HyperOS4_Official_Launcher_rodin/CHANGELOG.en.md) |
+| 7 | **HyperOS 4 Launcher Mod (Rust/Flutter) `[POCO Fix]`** (`hyperos_rust_launcher_mod`) | `v1.4-poco` | [Release `rustlauncher-v1.4-poco`](https://github.com/como-cuando-que/POCO-X7-Pro-HyperOS4-KSU-Modules/releases/tag/rustlauncher-v1.4-poco) · [Direct `.zip`](https://github.com/como-cuando-que/POCO-X7-Pro-HyperOS4-KSU-Modules/releases/download/rustlauncher-v1.4-poco/HyperOS4_RustLauncherMod_v1.4_POCO_Fix.zip) | [Folder](./HyperOS4_RustLauncherMod_POCO_Fix/) · [CHANGELOG](./HyperOS4_RustLauncherMod_POCO_Fix/CHANGELOG.en.md) |
 
 ---
 
@@ -136,22 +138,36 @@ Safely and reversibly replaces POCO Launcher (`com.mi.android.globallauncher`) w
 
 ---
 
-## 7. Quick Start & Uninstallation
+## 7. HyperOS 4 Launcher Mod (Rust/Flutter) `[POCO Fix]`
+
+Ready-to-flash **POCO** edition of **HyperOS 4 Launcher Mod (Rust/Flutter)** by **🅺🅰🆂🅷🅸 / Mods Center** ([original GitLab repository](https://gitlab.com/mods-center/HyperOS-Rust-Launcher-Mod) · [Telegram — Mods Center](https://t.me/kashis_cringey_stuffs)), keeping all upstream binaries (`MiuiHome.apk`, `libkashidock.so`, and `HyperLauncherExt.apk`) untouched while bundling the automatic POCO & Android 17 fix directly into the installer so no external script is needed *(do not install simultaneously with `#6` `HyperOS 4 Official Launcher for POCO`)*.
+
+* **Included from upstream by 🅺🅰🆂🅷🅸 / Mods Center:** native Dock, soft glass, customizable search, icons, enhanced Recents, and **HyperLauncherExt** with an App Vault selector (`MIUI App Vault` / `Global App Vault`) and widget unlocks.
+* **Added by `[POCO Fix]` at install time (`customize.sh`):** auto-detects POCO devices, blocks conflicts with `hos4_official_launcher_rodin`, creates `system.prop` (`ro.miui.product.home=com.miui.home`), creates a non-destructive whiteout for `/product/priv-app/MiLauncherGlobal` (`.remove` on Hybrid Mount / `mknod c 0 0` on OverlayFS), removes `/data/app/` updates of POCO Launcher, appends `FINDER_ACCESS` and `MIUI_FREEFORM_WINDOW` to the Android 17 (`enforce`) `privapp-permissions` XML, and ensures/restores the `HOME` role on install and uninstall.
+* **Recommended if you want HyperOS / MIUI Super Widgets:** install alongside **[HyperOS App Vault (`mods-center/HyperOS-App-Vault`)](https://gitlab.com/mods-center/HyperOS-App-Vault)** and pick **`MIUI App Vault`** under **HyperLauncherExt → Widget picker (App Vault)** (then restart the launcher).
+* **Requirements:** requires «Unmount modules by default» disabled + **Hybrid Mount** + **[DisableApkVerification (`v4`)](https://gitlab.com/mods-center/Apk-Signature-Verification-Patch)** installed and rebooted beforehand.
+
+📂 **Files & changes:** [Module folder](./HyperOS4_RustLauncherMod_POCO_Fix/) · [CHANGELOG.en.md](./HyperOS4_RustLauncherMod_POCO_Fix/CHANGELOG.en.md) · **Original Author (GitLab):** [`mods-center/HyperOS-Rust-Launcher-Mod`](https://gitlab.com/mods-center/HyperOS-Rust-Launcher-Mod)
+
+---
+
+## 8. Quick Start & Uninstallation
 
 ### Installation
 1. Download the module `.zip` from **[GitHub Releases](https://github.com/como-cuando-que/POCO-X7-Pro-HyperOS4-KSU-Modules/releases)** and copy it to your phone (e.g., `/sdcard/Documents/`).
-2. *(For **Xiaomi Dialer**, **90Hz Refresh Rate Unlock**, **5 Notification Icons**, **Official Launcher for POCO**, and OverlayFS mounting of **Sorry Google Placeholders**)* Make sure **Unmount modules by default** is disabled in **KernelSU Next → Settings** and the **[Hybrid Mount](https://github.com/Hybrid-Mount/meta-hybrid_mount)** metamodule is installed and rebooted.
+2. *(For **Xiaomi Dialer**, **90Hz Refresh Rate Unlock**, **5 Notification Icons**, **Official Launcher for POCO**, **Rust Launcher Mod `[POCO Fix]`**, and OverlayFS mounting of **Sorry Google Placeholders**)* Make sure **Unmount modules by default** is disabled in **KernelSU Next → Settings** and the **[Hybrid Mount](https://github.com/Hybrid-Mount/meta-hybrid_mount)** metamodule is installed and rebooted. *(For **Rust Launcher Mod `[POCO Fix]`**, also install and reboot **[DisableApkVerification (`v4`)](https://gitlab.com/mods-center/Apk-Signature-Verification-Patch)** beforehand.)*
 3. Open **KernelSU Next → Modules → Install**, select the `.zip`, and **reboot** your phone.
 4. *(If installing **Flagship Visual Unlock**)* Open *Settings → Display & brightness → Advanced textures* to switch between **Transparent (Liquid Glass)** and **Classic**, and *Settings → Home screen → Arrange items in Recents* to enable **Stacked** natively even on **stock POCO Launcher**.
 5. *(If installing **90Hz Refresh Rate Unlock**)* Open *Settings → Display & brightness → Refresh rate → Custom* to choose between **60 / 90 / 120 Hz**.
 6. *(If installing **5 Notification Icons**)* Open *Settings → Notifications & status bar → Customize icon display* to choose between **1 / 3 / 5 icons**.
+7. *(If installing **Rust Launcher Mod `[POCO Fix]`** and you want Super Widgets)* Also install **[HyperOS App Vault (`mods-center/HyperOS-App-Vault`)](https://gitlab.com/mods-center/HyperOS-App-Vault)**, open **HyperLauncherExt → Widget picker (App Vault) → `MIUI App Vault`**, and restart the launcher.
 
 ### Uninstallation
-Uninstall the module from **KernelSU Next → Modules** and reboot. All 6 modules include `uninstall.sh` to automatically restore stock state.
+Uninstall the module from **KernelSU Next → Modules** and reboot. All 7 modules include `uninstall.sh` to automatically restore stock state.
 
 ---
 
-## 8. Integrity (SHA-256)
+## 9. Integrity (SHA-256)
 
 | File (Releases) | Size | SHA-256 |
 |---|---:|---|
@@ -161,3 +177,4 @@ Uninstall the module from **KernelSU Next → Modules** and reboot. All 6 module
 | `HyperOS4_5_Notif_Icons_rodin_v1.0.zip` | `9,083 B` | `e13f42561b4ec026780102884b9d7e1d04d501bbe98898c4d45d2376786165d2` |
 | `HyperOS4_SorryGoogle_Placeholders_rodin_v1.0.zip` | `370,531 B` | `27464c04c35075d30a6d9f341c69e1ce0e5a94eda0c8bda19acf51c22ca26dca` |
 | `HyperOS4_Official_Launcher_rodin_v1.0.zip` | `29,097,558 B` | `f929ff3326e24907a125b8279366f3fbe91a9ed952c8fd18a2841aa3e8efe005` |
+| `HyperOS4_RustLauncherMod_v1.4_POCO_Fix.zip` | `37,207,968 B` | `6f72f2bd907f251dc5ec6b49ec0b7f1e17aa88bf436ac7648273a4f2e8504155` |
