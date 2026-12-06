@@ -1,13 +1,13 @@
 > 🌐 [Español](README.md) | **English**
 
-# KernelSU Next Modules for POCO X7 Pro (`rodin_eea`) — HyperOS 4 EEA (Android 17)
+# KernelSU Next Modules for POCO X7 Pro (`rodin_eea` / `rodin_global`) — HyperOS 4 (Android 17)
 
-Collection of custom **KernelSU Next** modules built and live-verified on the **POCO X7 Pro (`rodin_eea`)** running **HyperOS 4 EEA (`OS4.0.1.0.XOJEUXM`, Android 17 / SDK 37)**.
+Collection of custom **KernelSU Next** modules built and live-verified on the **POCO X7 Pro (`rodin_eea` / `rodin_global`)** running **HyperOS 4 EEA (`OS4.0.1.0.XOJEUXM`) & Global (`OS4.0.2.0.XOJMIXM`)** (Android 17 / SDK 37).
 
 | Field | Details |
 |---|---|
-| **Device / Codename** | POCO X7 Pro EEA (`rodin_eea` · `2412DPC0AG`) |
-| **Verified Base ROM** | **HyperOS 4 EEA — `OS4.0.1.0.XOJEUXM`** (Android 17 · SDK 37) |
+| **Device / Codename** | POCO X7 Pro (`rodin_eea` / `rodin_global` · `2412DPC0AG`) |
+| **Verified Base ROM** | **HyperOS 4 EEA — `OS4.0.1.0.XOJEUXM`** & **Global — `OS4.0.2.0.XOJMIXM`** (Android 17 · SDK 37) |
 | **Kernel / Root Manager** | Stock or **[EVONIX 4.6.1](https://github.com/NEESCHAL-3/EVONIX-Kernel/)** kernel ([`EVONIX-V4.6.1-HyperOS-KSU-SUSFS-rodin.zip`](https://github.com/NEESCHAL-3/EVONIX-Kernel/releases/download/v4.6.1/EVONIX-V4.6.1-HyperOS-KSU-SUSFS-rodin.zip)) · **[KernelSU Next](https://github.com/KernelSU-Next/KernelSU-Next)** (`v3.4.2`) |
 | **Authors** | **[`como-cuando-que`](https://github.com/como-cuando-que)** & **Antigravity** |
 | **Main Guide** | **[POCO-X7-Pro-HyperOS4-Debloat-Optimize](https://github.com/como-cuando-que/POCO-X7-Pro-HyperOS4-Debloat-Optimize)** |
@@ -45,7 +45,7 @@ POCO-X7-Pro-HyperOS4-KSU-Modules/
 | # | Module (`id`) | Version | `.zip` Download (Releases) | Files / Changelog |
 |---:|---|---|---|---|
 | 1 | **Xiaomi Dialer, InCallUI & Messages** (`xiaomi_dialer_mms_hos4_eea`) | `v1.2-HOS4` | [Release `dialer-v1.2-HOS4`](https://github.com/como-cuando-que/POCO-X7-Pro-HyperOS4-KSU-Modules/releases/tag/dialer-v1.2-HOS4) · [Direct `.zip`](https://github.com/como-cuando-que/POCO-X7-Pro-HyperOS4-KSU-Modules/releases/download/dialer-v1.2-HOS4/Xiaomi_Dialer_InCallUI_Messages_HOS4_EEA_v1.2-HOS4.zip) | [Folder](./Xiaomi_Dialer_InCallUI_Messages_HOS4_EEA/) · [CHANGELOG](./Xiaomi_Dialer_InCallUI_Messages_HOS4_EEA/CHANGELOG.en.md) |
-| 2 | **HyperOS 4 Flagship Visual Unlock (`rodin`)** (`hos4_flagship_visual_rodin`) | `v1.1` | [Release `visual-v1.1`](https://github.com/como-cuando-que/POCO-X7-Pro-HyperOS4-KSU-Modules/releases/tag/visual-v1.1) · [Direct `.zip`](https://github.com/como-cuando-que/POCO-X7-Pro-HyperOS4-KSU-Modules/releases/download/visual-v1.1/HyperOS4_Flagship_Visual_Unlock_rodin_v1.1.zip) | [Folder](./HyperOS4_Flagship_Visual_Unlock_rodin/) · [CHANGELOG](./HyperOS4_Flagship_Visual_Unlock_rodin/CHANGELOG.en.md) |
+| 2 | **HyperOS 4 Flagship Visual Unlock (`rodin`)** (`hos4_flagship_visual_rodin`) | `v2.0` | [Release `visual-v2.0`](https://github.com/como-cuando-que/POCO-X7-Pro-HyperOS4-KSU-Modules/releases/tag/visual-v2.0) · [Direct `.zip`](https://github.com/como-cuando-que/POCO-X7-Pro-HyperOS4-KSU-Modules/releases/download/visual-v2.0/HyperOS4_Flagship_Visual_Unlock_rodin_v2.0.zip) | [Folder](./HyperOS4_Flagship_Visual_Unlock_rodin/) · [CHANGELOG](./HyperOS4_Flagship_Visual_Unlock_rodin/CHANGELOG.en.md) |
 | 3 | **HyperOS 4 90Hz Refresh Rate Unlock (`rodin`)** (`hos4_90hz_unlock_rodin`) | `v1.0` | [Release `refresh90hz-v1.0`](https://github.com/como-cuando-que/POCO-X7-Pro-HyperOS4-KSU-Modules/releases/tag/refresh90hz-v1.0) · [Direct `.zip`](https://github.com/como-cuando-que/POCO-X7-Pro-HyperOS4-KSU-Modules/releases/download/refresh90hz-v1.0/HyperOS4_90Hz_Unlock_rodin_v1.0.zip) | [Folder](./HyperOS4_90Hz_Unlock_rodin/) · [CHANGELOG](./HyperOS4_90Hz_Unlock_rodin/CHANGELOG.en.md) |
 | 4 | **HyperOS 4 5 Notification Icons (`rodin`)** (`hos4_5_notif_icons_rodin`) | `v1.0` | [Release `notif5icons-v1.0`](https://github.com/como-cuando-que/POCO-X7-Pro-HyperOS4-KSU-Modules/releases/tag/notif5icons-v1.0) · [Direct `.zip`](https://github.com/como-cuando-que/POCO-X7-Pro-HyperOS4-KSU-Modules/releases/download/notif5icons-v1.0/HyperOS4_5_Notif_Icons_rodin_v1.0.zip) | [Folder](./HyperOS4_5_Notif_Icons_rodin/) · [CHANGELOG](./HyperOS4_5_Notif_Icons_rodin/CHANGELOG.en.md) |
 | 5 | **HyperOS 4 Sorry Google Placeholders (`v6.7`)** (`hos4_sorry_google_placeholders`) | `v1.0` | [Release `sorrygoogle-v1.0`](https://github.com/como-cuando-que/POCO-X7-Pro-HyperOS4-KSU-Modules/releases/tag/sorrygoogle-v1.0) · [Direct `.zip`](https://github.com/como-cuando-que/POCO-X7-Pro-HyperOS4-KSU-Modules/releases/download/sorrygoogle-v1.0/HyperOS4_SorryGoogle_Placeholders_rodin_v1.0.zip) | [Folder](./HyperOS4_SorryGoogle_Placeholders_rodin/) · [CHANGELOG](./HyperOS4_SorryGoogle_Placeholders_rodin/CHANGELOG.en.md) |
@@ -72,17 +72,22 @@ Safely and reversibly replaces Google telephony apps with official signed Xiaomi
 
 ## 2. HyperOS 4 Flagship Visual Unlock (`rodin`)
 
-Unlocks the native flagship visual engine already compiled inside HyperOS 4 EEA (`libhwui.so`, `framework.jar`, `MiuiSystemUI`, `MIUISystemUIPlugin`, and `Settings`) by injecting only **8 non-persistent properties** via `resetprop -n` in `post-fs-data.sh`. **Zero system files, kernel parameters, or RAM/ZRAM policies are modified** *(requires neither `Hybrid Mount` nor `DisableApkVerification`)*.
+Unlocks the native flagship visual engine already compiled inside HyperOS 4 (`libhwui.so`, `framework.jar`, `MiuiSystemUI`, `MIUISystemUIPlugin`, and `Settings`) without modifying system files or the kernel *(requires neither `Hybrid Mount` nor `DisableApkVerification`)*, and introduces in **`v2.0`** a **native KernelSU Next WebUI (`webroot/index.html`)** to toggle every feature individually.
 
-* **Level 1 — HyperOS 4 Visual Engine:**
-  * **Advanced Textures** (`persist.sys.background_blur_supported=true`, `persist.sys.background_blur_status_default=true`): real-time Gaussian and gradient blur + native toggle under *Settings → Display & brightness → Advanced textures*.
-  * **Liquid Glass / Bionic Material** (`persist.sys.bionic_material_supported=true`): native GPU refraction (`drawRectMiGlass` in `libhwui.so`) + **Classic / Transparent** material style picker in Settings.
-  * **HyperOS 4 visual release** (`persist.sys.advanced_visual_release=5`): enables `GlassBloom`, `MiBloomStroke`, `MiColorAdjust`, Control Center `MiBackgroundStyle` v5, *Boost Blur*, and curved popup animations.
-* **Safe Level 2 — Computility-gated features (RAM & kernel untouched):**
-  * `persist.sys.computility.cpulevel=5` & `gpulevel=5` (`HIGH`): enables the animated **AGSL GPU music shader** in the media player / Super Island and unlocks the 3rd option (**Stacked**) in the launcher's `getRecentsLayoutStyleNums` check.
-  * `persist.sys.computilityV2.gpulevel=3` & `devicelevel=3` (`HIGH_V2`): natively unlocks **Stacked Recents (`task_stack_view_layout_style = 2`) directly on stock POCO Launcher (`8.01.02.9248`)** without patching the APK, alongside **lockscreen Variable Fonts**, smooth **freeform window rotation animations**, MediaTek high-tier `bloom_stroke` shader profile, and up to **20 lockscreen notifications**.
-  * **Left stock:** `persist.sys.computilityV2.cpulevel` stays at stock `2` (`UnifiedMemoryUtils` / RAM / ZRAM untouched), and freeform HWUI shadows remain stock (`false`).
-* **Zero-trace uninstall (`uninstall.sh`):** removes any persistent keys written by the system/launcher and clears `background_blur_enable`, `material_style`, and `material_style_selected` from `Settings.Secure` after reboot.
+* **KernelSU Next WebUI (`visualctl.sh` + `/data/adb/hos4_visual_unlock/config.conf`):**
+  * Presents **8 individual toggles** detailing explicitly **what each switch enables when ON** and **what it disables / restores to stock when OFF**, plus live `getprop` readout, **ES/EN** language switcher, auto light/dark theme, reboot button, and **3 quick presets** (**Recommended `5/8`**, **Enable All `8/8`**, **All Stock `0/8`**).
+  * Persistent configuration survives module updates and dynamically updates the `[N/8 active]` counter in `module.prop`.
+* **Group 1 — Flagship Visual Engine (`5` enabled by default · Recommended):**
+  * **Advanced Textures (`BLUR`):** `persist.sys.background_blur_supported=true` + `background_blur_status_default=true` (real-time Gaussian blur + native Settings toggle).
+  * **Liquid Glass / Bionic Material (`LIQUID_GLASS`):** `persist.sys.bionic_material_supported=true` (GPU `drawRectMiGlass` refraction + **Classic / Transparent** picker in Settings).
+  * **HyperOS 4 Visual Release (`VISUAL_GEN5`):** `persist.sys.advanced_visual_release=6` (`GlassBloom`, `MiBloomStroke`, `MiColorAdjust`, `MiBackgroundStyle`, *Boost Blur*, and curved popups).
+  * **Computility V1 HIGH (`COMPUTILITY_V1`):** `persist.sys.computility.cpulevel=5` & `gpulevel=5` (animated **AGSL** music GPU shader / Super Island + 3rd option in `getRecentsLayoutStyleNums`).
+  * **Computility V2 Visual HIGH_V2 (`COMPUTILITY_V2_VISUAL`):** `persist.sys.computilityV2.gpulevel=3` & `devicelevel=3` (**native Stacked Recents on stock POCO Launcher**, lockscreen Variable Fonts, smooth floating-window rotation, high-tier MediaTek `bloom_stroke`, and up to 20 lockscreen notifications).
+* **Group 2 — Advanced / Experimental Options (`3` disabled by default · Stock):**
+  * **`COMPUTILITY_V2_CPU` (`persist.sys.computilityV2.cpulevel=3`):** shifts `UnifiedMemoryUtils` RAM/ZRAM thresholds to Ultra-tier values *(kept at stock `2` by default)*.
+  * **`FREEFORM_SHADOW` (`persist.sys.device.freeform_hwui_shadow_supported=true`):** enables floating-window HWUI shadows via persistent property before `SystemUI` starts *(stock `false` by default)*.
+  * **`FREEFORM_CORNER` (`persist.sys.device.freeform_hwui_corner_supported=true`):** enables floating-window HWUI rounded corners in `MultiTaskingCornerShadowController` *(stock `false` by default)*.
+* **Boot sync & zero-trace uninstall (`service.sh` + `uninstall.sh` + `action.sh`):** clears disabled `Settings.Secure` flags (`BLUR`/`LIQUID_GLASS`) on boot, and removes `config.conf`, `persistent_properties` entries, and `Settings.Secure` keys cleanly on uninstall.
 
 📂 **Files & changes:** [Module folder](./HyperOS4_Flagship_Visual_Unlock_rodin/) · [CHANGELOG.en.md](./HyperOS4_Flagship_Visual_Unlock_rodin/CHANGELOG.en.md)
 
@@ -157,7 +162,7 @@ Ready-to-flash **POCO** edition of **HyperOS 4 Launcher Mod (Rust/Flutter)** by 
 1. Download the module `.zip` from **[GitHub Releases](https://github.com/como-cuando-que/POCO-X7-Pro-HyperOS4-KSU-Modules/releases)** and copy it to your phone (e.g., `/sdcard/Documents/`).
 2. *(For **Xiaomi Dialer**, **90Hz Refresh Rate Unlock**, **5 Notification Icons**, **Official Launcher for POCO**, **Rust Launcher Mod `[POCO Fix]`**, and OverlayFS mounting of **Sorry Google Placeholders**)* Make sure **Unmount modules by default** is disabled in **KernelSU Next → Settings** and the **[Hybrid Mount](https://github.com/Hybrid-Mount/meta-hybrid_mount)** metamodule is installed and rebooted. *(For **Rust Launcher Mod `[POCO Fix]`**, also install and reboot **[DisableApkVerification (`v4`)](https://gitlab.com/mods-center/Apk-Signature-Verification-Patch)** beforehand.)*
 3. Open **KernelSU Next → Modules → Install**, select the `.zip`, and **reboot** your phone.
-4. *(If installing **Flagship Visual Unlock**)* Open *Settings → Display & brightness → Advanced textures* to switch between **Transparent (Liquid Glass)** and **Classic**, and *Settings → Home screen → Arrange items in Recents* to enable **Stacked** natively even on **stock POCO Launcher**.
+4. *(If installing **Flagship Visual Unlock**)* Open **KernelSU Next → Modules → WebUI** on the module card if you want to customize any of the `8` toggles (defaults to **Recommended `5/8`**). Then open *Settings → Display & brightness → Advanced textures* to switch between **Transparent (Liquid Glass)** and **Classic**, and *Settings → Home screen → Arrange items in Recents* to pick **Stacked**.
 5. *(If installing **90Hz Refresh Rate Unlock**)* Open *Settings → Display & brightness → Refresh rate → Custom* to choose between **60 / 90 / 120 Hz**.
 6. *(If installing **5 Notification Icons**)* Open *Settings → Notifications & status bar → Customize icon display* to choose between **1 / 3 / 5 icons**.
 7. *(If installing **Rust Launcher Mod `[POCO Fix]`** and you want Super Widgets)* Also install **[HyperOS App Vault (`mods-center/HyperOS-App-Vault`)](https://gitlab.com/mods-center/HyperOS-App-Vault)**, open **HyperLauncherExt → Widget picker (App Vault) → `MIUI App Vault`**, and restart the launcher.
@@ -172,7 +177,7 @@ Uninstall the module from **KernelSU Next → Modules** and reboot. All 7 module
 | File (Releases) | Size | SHA-256 |
 |---|---:|---|
 | `Xiaomi_Dialer_InCallUI_Messages_HOS4_EEA_v1.2-HOS4.zip` | `37,584,202 B` | `69e0ebce67469ed7694fb0f49566dc3e35fe5e19b0265b86787229695f8bab8a` |
-| `HyperOS4_Flagship_Visual_Unlock_rodin_v1.1.zip` | `2,954 B` | `edf24fd5a9dd38a0e923b847617926595bc13288a94c25e122ef397590c36611` |
+| `HyperOS4_Flagship_Visual_Unlock_rodin_v2.0.zip` | `17,522 B` | `a54edce4f9be904679c47536fd0a4def49004863626468fd7a6292207d5d7d95` |
 | `HyperOS4_90Hz_Unlock_rodin_v1.0.zip` | `2,620 B` | `05d75db2326b956d1ede734460e54a96c14b2c06326c1ace36e4f4c0ad7cb00a` |
 | `HyperOS4_5_Notif_Icons_rodin_v1.0.zip` | `9,083 B` | `e13f42561b4ec026780102884b9d7e1d04d501bbe98898c4d45d2376786165d2` |
 | `HyperOS4_SorryGoogle_Placeholders_rodin_v1.0.zip` | `370,531 B` | `27464c04c35075d30a6d9f341c69e1ce0e5a94eda0c8bda19acf51c22ca26dca` |

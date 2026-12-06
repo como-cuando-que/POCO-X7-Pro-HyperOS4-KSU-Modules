@@ -33,7 +33,11 @@
 ## 2. HyperOS 4 Flagship Visual Unlock (`rodin`)
 
 * **ID:** `hos4_flagship_visual_rodin`
-* **Release actual:** [visual-v1.1](https://github.com/como-cuando-que/POCO-X7-Pro-HyperOS4-KSU-Modules/releases/tag/visual-v1.1) · **Archivos:** [Carpeta](./HyperOS4_Flagship_Visual_Unlock_rodin/) · **Detalle:** [CHANGELOG.md](./HyperOS4_Flagship_Visual_Unlock_rodin/CHANGELOG.md)
+* **Release actual:** [visual-v2.0](https://github.com/como-cuando-que/POCO-X7-Pro-HyperOS4-KSU-Modules/releases/tag/visual-v2.0) · **Archivos:** [Carpeta](./HyperOS4_Flagship_Visual_Unlock_rodin/) · **Detalle:** [CHANGELOG.md](./HyperOS4_Flagship_Visual_Unlock_rodin/CHANGELOG.md)
+
+### `v2.0` (`versionCode=200`)
+* Añadida **WebUI nativa en KernelSU Next** (`webroot/index.html`) + controlador `visualctl.sh` y configuración persistente (`/data/adb/hos4_visual_unlock/config.conf`) para alternar individualmente **8 interruptores** (5 recomendados activos por defecto + 3 opcionales desactivados por defecto: `COMPUTILITY_V2_CPU`, `FREEFORM_SHADOW`, `FREEFORM_CORNER`), con explicación de qué activa y qué desactiva cada interruptor, selector ES/EN, tema claro/oscuro y 3 perfiles rápidos (`5/8`, `8/8`, `0/8`).
+* Verificado en vivo en `OS4.0.2.0.XOJMIXM` (`rodin_global`): `SELinux=Enforcing`, `0` tombstones, `0` ANRs y `0` crashes.
 
 ### `v1.1` (`versionCode=110`)
 * Eliminada `persist.sys.device.freeform_hwui_shadow_supported` de `post-fs-data.sh` (mantiene las ventanas flotantes sin sombras HWUI extra, stock `false`).

@@ -1,6 +1,6 @@
 id=hos4_flagship_visual_rodin
 name=HyperOS 4 Flagship Visual Unlock (rodin)
-version=v1.1
-versionCode=110
+version=v2.0
+versionCode=200
 author=como-cuando-que & Antigravity
-description=Unlocks HyperOS 4 Advanced Textures, Liquid Glass (Bionic Material), GlassBloom/BloomStroke, AGSL Music Shader, Lockscreen Variable Fonts, and Freeform Rotate Animation via non-persistent resetprop (Nivel 1 + Nivel 2 seguro; stock RAM, kernel and freeform shadows untouched).
+description=[5/8 activas · Perfil Recomendado] Motor visual Flagship HyperOS 4 con interfaz WebUI configurable (abre WebUI en KernelSU Next para elegir funciones).

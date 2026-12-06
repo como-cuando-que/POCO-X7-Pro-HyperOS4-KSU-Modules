@@ -1,0 +1,1247 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no" />
+<title>HyperOS 4 Flagship Visual Unlock</title>
+<style>
+  :root {
+    --bg: #f4f6fa;
+    --card: #ffffff;
+    --card-border: #e4e8f0;
+    --text: #111827;
+    --muted: #5b6475;
+    --accent: #2563eb;
+    --accent-soft: rgba(37, 99, 235, 0.11);
+    --on-bg: #ecfdf5;
+    --on-border: #a7f3d0;
+    --on-text: #065f46;
+    --off-bg: #f8fafc;
+    --off-border: #e2e8f0;
+    --off-text: #475569;
+    --warn-bg: #fffbeb;
+    --warn-border: #fde68a;
+    --warn-text: #92400e;
+    --danger: #dc2626;
+    --switch-off: #cbd5e1;
+    --chip-bg: #eef2f7;
+    --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+    --safe-top: max(28px, var(--window-inset-top, env(safe-area-inset-top, 28px)));
+    --safe-bottom: max(24px, var(--window-inset-bottom, env(safe-area-inset-bottom, 24px)));
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0b0f17;
+      --card: #141a26;
+      --card-border: #232c3d;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #3b82f6;
+      --accent-soft: rgba(59, 130, 246, 0.18);
+      --on-bg: rgba(16, 185, 129, 0.10);
+      --on-border: rgba(16, 185, 129, 0.28);
+      --on-text: #6ee7b7;
+      --off-bg: rgba(148, 163, 184, 0.07);
+      --off-border: rgba(148, 163, 184, 0.20);
+      --off-text: #cbd5e1;
+      --warn-bg: rgba(245, 158, 11, 0.12);
+      --warn-border: rgba(245, 158, 11, 0.35);
+      --warn-text: #fcd34d;
+      --switch-off: #334155;
+      --chip-bg: #1e2636;
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+    }
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    padding: calc(var(--safe-top) + 12px) 14px calc(var(--safe-bottom) + 20px);
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 14px;
+    line-height: 1.45;
+  }
+
+  .wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 18px;
+    padding: 16px;
+    box-shadow: var(--shadow);
+  }
+
+  .header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: -0.2px;
+  }
+
+  .subtitle {
+    margin-top: 4px;
+    color: var(--muted);
+    font-size: 12.5px;
+  }
+
+  .lang-btn {
+    border: 1px solid var(--card-border);
+    background: var(--chip-bg);
+    color: var(--text);
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: var(--chip-bg);
+    color: var(--text);
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-size: 11.5px;
+    font-weight: 600;
+  }
+
+  .pill.accent {
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  .reboot-banner {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: var(--warn-bg);
+    border: 1px solid var(--warn-border);
+    color: var(--warn-text);
+    border-radius: 16px;
+    padding: 13px 15px;
+  }
+
+  .reboot-banner.show {
+    display: flex;
+  }
+
+  .reboot-text {
+    font-size: 12.5px;
+    font-weight: 600;
+  }
+
+  .btn {
+    border: none;
+    border-radius: 12px;
+    padding: 9px 14px;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: opacity 0.15s ease, transform 0.1s ease;
+  }
+
+  .btn:active {
+    transform: scale(0.98);
+  }
+
+  .btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  .btn-warn {
+    background: #d97706;
+    color: #ffffff;
+    flex-shrink: 0;
+  }
+
+  .presets {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+
+  @media (max-width: 480px) {
+    .presets {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .preset-btn {
+    border: 1px solid var(--card-border);
+    background: var(--card);
+    color: var(--text);
+    border-radius: 14px;
+    padding: 10px 12px;
+    text-align: left;
+    cursor: pointer;
+    box-shadow: var(--shadow);
+  }
+
+  .preset-btn.active {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+
+  .preset-title {
+    font-size: 13px;
+    font-weight: 700;
+    display: block;
+  }
+
+  .preset-sub {
+    font-size: 11.5px;
+    color: var(--muted);
+    display: block;
+    margin-top: 2px;
+  }
+
+  .sec-head {
+    padding: 4px 4px 0;
+  }
+
+  .sec-title {
+    margin: 0;
+    font-size: 14.5px;
+    font-weight: 700;
+  }
+
+  .sec-desc {
+    margin: 3px 0 0;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .notice-adv {
+    margin-top: 8px;
+    background: var(--warn-bg);
+    border: 1px solid var(--warn-border);
+    color: var(--warn-text);
+    border-radius: 12px;
+    padding: 9px 12px;
+    font-size: 12px;
+  }
+
+  .toggle-card {
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 18px;
+    padding: 15px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+  }
+
+  .toggle-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .toggle-title-wrap {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .toggle-title {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+  }
+
+  .badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 6px;
+  }
+
+  .badge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 999px;
+  }
+
+  .b-rec {
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  .b-opt {
+    background: var(--chip-bg);
+    color: var(--muted);
+  }
+
+  .b-live-on {
+    background: var(--on-bg);
+    color: var(--on-text);
+    border: 1px solid var(--on-border);
+  }
+
+  .b-live-off {
+    background: var(--off-bg);
+    color: var(--off-text);
+    border: 1px solid var(--off-border);
+  }
+
+  .b-pending {
+    background: var(--warn-bg);
+    color: var(--warn-text);
+    border: 1px solid var(--warn-border);
+  }
+
+  .switch {
+    position: relative;
+    display: inline-block;
+    width: 50px;
+    height: 28px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+  }
+
+  .slider {
+    position: absolute;
+    inset: 0;
+    background: var(--switch-off);
+    border-radius: 999px;
+    transition: background 0.2s ease;
+    cursor: pointer;
+  }
+
+  .slider::before {
+    content: "";
+    position: absolute;
+    height: 22px;
+    width: 22px;
+    left: 3px;
+    top: 3px;
+    background: #ffffff;
+    border-radius: 50%;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+    transition: transform 0.2s ease;
+  }
+
+  .switch input:checked + .slider {
+    background: var(--accent);
+  }
+
+  .switch input:checked + .slider::before {
+    transform: translateX(22px);
+  }
+
+  .detail-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .detail-box {
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-size: 12.2px;
+  }
+
+  .detail-box.on {
+    background: var(--on-bg);
+    border: 1px solid var(--on-border);
+    color: var(--on-text);
+  }
+
+  .detail-box.off {
+    background: var(--off-bg);
+    border: 1px solid var(--off-border);
+    color: var(--off-text);
+  }
+
+  .detail-box.dimmed {
+    opacity: 0.72;
+  }
+
+  .detail-label {
+    font-weight: 800;
+    font-size: 11.5px;
+    margin-bottom: 4px;
+    display: block;
+    letter-spacing: 0.2px;
+  }
+
+  .detail-list {
+    margin: 0;
+    padding-left: 16px;
+  }
+
+  .detail-list li {
+    margin: 2px 0;
+  }
+
+  .prop-footer {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 11px;
+    background: var(--chip-bg);
+    color: var(--muted);
+    padding: 6px 10px;
+    border-radius: 10px;
+    word-break: break-word;
+  }
+
+  .error-box {
+    display: none;
+    background: rgba(220, 38, 38, 0.12);
+    border: 1px solid rgba(220, 38, 38, 0.35);
+    color: #ef4444;
+    border-radius: 14px;
+    padding: 12px 14px;
+    font-size: 12.5px;
+    font-weight: 600;
+  }
+
+  .error-box.show {
+    display: block;
+  }
+
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 100;
+  }
+
+  .modal-backdrop.show {
+    display: flex;
+  }
+
+  .modal {
+    width: 100%;
+    max-width: 360px;
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 20px;
+    padding: 18px;
+    box-shadow: var(--shadow);
+  }
+
+  .modal h3 {
+    margin: 0 0 8px;
+    font-size: 16px;
+  }
+
+  .modal p {
+    margin: 0 0 16px;
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  .modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+
+  .btn-ghost {
+    background: var(--chip-bg);
+    color: var(--text);
+  }
+
+  .btn-danger {
+    background: var(--danger);
+    color: #ffffff;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <div class="header-top">
+      <div>
+        <h1 id="hdrTitle">HyperOS 4 Flagship Visual Unlock</h1>
+        <div class="subtitle" id="hdrSub">Configuracion visual por interruptor · KernelSU Next WebUI</div>
+      </div>
+      <button class="lang-btn" id="langBtn" type="button">EN</button>
+    </div>
+    <div class="meta-row">
+      <span class="pill accent" id="pillVer">v2.0</span>
+      <span class="pill" id="pillCount">... / 8 activas</span>
+      <span class="pill" id="pillProfile">...</span>
+      <span class="pill" id="pillDevice">Detectando...</span>
+    </div>
+  </div>
+
+  <div class="error-box" id="errorBox"></div>
+
+  <div class="reboot-banner" id="rebootBanner">
+    <div class="reboot-text" id="rebootText">Hay cambios guardados que requieren reiniciar el dispositivo para aplicarse por completo.</div>
+    <button class="btn btn-warn" id="rebootBtn" type="button">Reiniciar</button>
+  </div>
+
+  <div class="presets">
+    <button class="preset-btn" id="presetRec" type="button">
+      <span class="preset-title" id="pRecTitle">Recomendado (5/8)</span>
+      <span class="preset-sub" id="pRecSub">Motor visual completo · RAM/ZRAM y GPU stock</span>
+    </button>
+    <button class="preset-btn" id="presetAll" type="button">
+      <span class="preset-title" id="pAllTitle">Activar todo (8/8)</span>
+      <span class="preset-sub" id="pAllSub">Incluye RAM/ZRAM Ultra y sombras/esquinas HWUI</span>
+    </button>
+    <button class="preset-btn" id="presetStock" type="button">
+      <span class="preset-title" id="pStockTitle">Todo en Stock (0/8)</span>
+      <span class="preset-sub" id="pStockSub">Devuelve todas las propiedades a fabrica</span>
+    </button>
+  </div>
+
+  <div class="sec-head">
+    <h2 class="sec-title" id="sec1Title">1. Motor Visual Flagship (Activados por defecto)</h2>
+    <p class="sec-desc" id="sec1Desc">Funciones graficas de gama alta ya compiladas en HyperOS 4 sin alterar RAM ni estabilidad.</p>
+  </div>
+  <div id="sec1List"></div>
+
+  <div class="sec-head">
+    <h2 class="sec-title" id="sec2Title">2. Opciones Avanzadas / Experimentales (Desactivadas por defecto)</h2>
+    <p class="sec-desc" id="sec2Desc">Opcionales mantenidas en stock por estabilidad y menor carga GPU; puedes activarlas aqui si deseas probarlas.</p>
+    <div class="notice-adv" id="sec2Warn">
+      Nota: Cambiar Computility V2 CPU (Nivel 3) modifica umbrales de RAM/ZRAM en UnifiedMemoryUtils. Sombras y esquinas HWUI anaden renderizado extra en ventanas flotantes dentro de SystemUI.
+    </div>
+  </div>
+  <div id="sec2List"></div>
+</div>
+
+<div class="modal-backdrop" id="rebootModal">
+  <div class="modal">
+    <h3 id="modalTitle">Reiniciar dispositivo</h3>
+    <p id="modalDesc">La configuracion se aplicara antes de que arranquen Zygote, SurfaceFlinger y SystemUI. ¿Reiniciar ahora?</p>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" id="modalCancel" type="button">Cancelar</button>
+      <button class="btn btn-danger" id="modalConfirm" type="button">Reiniciar ahora</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  if (window.ksu && typeof window.ksu.enableInsets === "function") {
+    try { window.ksu.enableInsets(true); } catch (_) {}
+  }
+
+  let lang = "es";
+  let currentState = null;
+  let busy = false;
+  let touchedSinceBoot = false;
+
+  const I18N = {
+    es: {
+      title: "HyperOS 4 Flagship Visual Unlock",
+      subtitle: "Configuracion visual por interruptor · KernelSU Next WebUI",
+      langBtn: "EN",
+      rebootBanner: "Hay cambios guardados que requieren reiniciar el dispositivo para aplicarse por completo.",
+      rebootBtn: "Reiniciar",
+      modalTitle: "Reiniciar dispositivo",
+      modalDesc: "La configuracion se aplicara antes de que arranquen Zygote, SurfaceFlinger y SystemUI. ¿Reiniciar ahora?",
+      modalCancel: "Cancelar",
+      modalConfirm: "Reiniciar ahora",
+      pRecTitle: "Recomendado (5/8)",
+      pRecSub: "Motor visual completo · RAM/ZRAM y GPU stock",
+      pAllTitle: "Activar todo (8/8)",
+      pAllSub: "Incluye RAM/ZRAM Ultra y sombras/esquinas HWUI",
+      pStockTitle: "Todo en Stock (0/8)",
+      pStockSub: "Devuelve todas las propiedades a fabrica",
+      sec1Title: "1. Motor Visual Flagship (Activados por defecto)",
+      sec1Desc: "Funciones graficas de gama alta ya compiladas en HyperOS 4 sin alterar RAM ni estabilidad.",
+      sec2Title: "2. Opciones Avanzadas / Experimentales (Desactivadas por defecto)",
+      sec2Desc: "Opcionales mantenidas en stock por estabilidad y menor carga GPU; puedes activarlas aqui si deseas probarlas.",
+      sec2Warn: "Nota: Cambiar Computility V2 CPU (Nivel 3) modifica umbrales de RAM/ZRAM en UnifiedMemoryUtils. Sombras y esquinas HWUI añaden renderizado extra en ventanas flotantes dentro de SystemUI.",
+      badgeDefault: "Por defecto ON",
+      badgeOptional: "Opcional · Stock OFF",
+      liveOn: "Activo en sistema",
+      liveOff: "Stock en sistema",
+      livePending: "Reinicio pendiente",
+      onHeader: "✅ Al ACTIVAR:",
+      offHeader: "↩️ Al DESACTIVAR (Stock):",
+      activeUnit: "activas",
+      profRec: "Perfil Recomendado",
+      profAll: "Desbloqueo Total",
+      profStock: "Todo en Stock",
+      profCustom: "Personalizado",
+      noKsu: "Puente window.ksu no detectado. Abre esta pantalla desde KernelSU Next -> Modulos -> WebUI.",
+      savedToast: "Guardado. Reinicia para aplicar todos los cambios.",
+      liveNowLabel: "Valor en vivo"
+    },
+    en: {
+      title: "HyperOS 4 Flagship Visual Unlock",
+      subtitle: "Per-feature visual configurator · KernelSU Next WebUI",
+      langBtn: "ES",
+      rebootBanner: "Saved changes require a device reboot to fully take effect across SystemUI and SurfaceFlinger.",
+      rebootBtn: "Reboot",
+      modalTitle: "Reboot device",
+      modalDesc: "Your configuration will be applied before Zygote, SurfaceFlinger, and SystemUI start. Reboot now?",
+      modalCancel: "Cancel",
+      modalConfirm: "Reboot now",
+      pRecTitle: "Recommended (5/8)",
+      pRecSub: "Full flagship visual engine · stock RAM/ZRAM & GPU",
+      pAllTitle: "Enable All (8/8)",
+      pAllSub: "Also enables Ultra RAM/ZRAM & HWUI floating shadows/corners",
+      pStockTitle: "All Stock (0/8)",
+      pStockSub: "Restores all properties back to factory defaults",
+      sec1Title: "1. Flagship Visual Engine (Enabled by default)",
+      sec1Desc: "High-end graphics already compiled in HyperOS 4 without touching RAM or kernel stability.",
+      sec2Title: "2. Advanced / Experimental Options (Disabled by default)",
+      sec2Desc: "Optional toggles kept at stock defaults for stability and lower GPU load; enable here if desired.",
+      sec2Warn: "Note: Enabling Computility V2 CPU (Level 3) alters RAM/ZRAM thresholds in UnifiedMemoryUtils. HWUI shadows and corners add extra GPU rendering passes on floating windows inside SystemUI.",
+      badgeDefault: "Default ON",
+      badgeOptional: "Optional · Stock OFF",
+      liveOn: "Active in system",
+      liveOff: "Stock in system",
+      livePending: "Reboot pending",
+      onHeader: "✅ When ENABLED:",
+      offHeader: "↩️ When DISABLED (Stock):",
+      activeUnit: "active",
+      profRec: "Recommended Profile",
+      profAll: "Full Unlock",
+      profStock: "All Stock",
+      profCustom: "Custom",
+      noKsu: "window.ksu bridge not found. Open this page from KernelSU Next -> Modules -> WebUI.",
+      savedToast: "Saved. Reboot to apply all changes.",
+      liveNowLabel: "Live value"
+    }
+  };
+
+  const FEATURES = [
+    {
+      key: "BLUR",
+      group: 1,
+      es: {
+        title: "Texturas avanzadas en tiempo real",
+        on: [
+          "Desenfoque gaussiano y en gradiente en tiempo real por GPU en Centro de Control, carpetas, volumen, notificaciones y multitarea.",
+          "Desbloquea el interruptor en Ajustes -> Pantalla y brillo -> Texturas avanzadas."
+        ],
+        off: [
+          "Retira el soporte de texturas avanzadas (false) y limpia persist.sys.background_blur_setting y Settings.Secure (background_blur_enable).",
+          "Devuelve los fondos translucidos planos/estaticos de fabrica."
+        ]
+      },
+      en: {
+        title: "Real-Time Advanced Textures",
+        on: [
+          "Real-time GPU Gaussian and gradient blur in Control Center, folders, volume panel, notifications, and recents.",
+          "Unlocks the Settings -> Display & brightness -> Advanced textures toggle."
+        ],
+        off: [
+          "Disables advanced textures support (false) and clears persist.sys.background_blur_setting and Settings.Secure (background_blur_enable).",
+          "Restores stock flat/static translucent backgrounds."
+        ]
+      },
+      propsText: "persist.sys.background_blur_supported · persist.sys.background_blur_status_default",
+      isLiveOn: (live) => live.background_blur_supported === "true",
+      liveSummary: (live) => `supported=${live.background_blur_supported || "null"}, default=${live.background_blur_status_default || "null"}`
+    },
+    {
+      key: "LIQUID_GLASS",
+      group: 1,
+      es: {
+        title: "Vidrio Liquido (Bionic Material)",
+        on: [
+          "Activa la refraccion optica en GPU (drawRectMiGlass en libhwui.so) propia de HyperOS 4.",
+          "Desbloquea el selector nativo de estilo Clasico / Transparente en Ajustes."
+        ],
+        off: [
+          "Deshabilita bionic_material_supported (false) y limpia material_style / material_style_selected en Settings.Secure.",
+          "Fija unicamente el estilo Clasico sin refraccion de bordes."
+        ]
+      },
+      en: {
+        title: "Liquid Glass (Bionic Material)",
+        on: [
+          "Enables HyperOS 4 GPU optical glass refraction (drawRectMiGlass in libhwui.so).",
+          "Unlocks the native Classic / Transparent style picker in Settings."
+        ],
+        off: [
+          "Disables bionic_material_supported (false) and clears material_style / material_style_selected from Settings.Secure.",
+          "Reverts to Classic style with no edge refraction."
+        ]
+      },
+      propsText: "persist.sys.bionic_material_supported",
+      isLiveOn: (live) => live.bionic_material_supported === "true",
+      liveSummary: (live) => `bionic=${live.bionic_material_supported || "null"}`
+    },
+    {
+      key: "VISUAL_GEN5",
+      group: 1,
+      es: {
+        title: "Efectos visuales HyperOS 4 (Gen 5/6)",
+        on: [
+          "Habilita shaders y capas de generacion HyperOS 4: GlassBloom, MiBloomStroke y MiColorAdjust.",
+          "Activa el estilo v5 en Centro de Control, Boost Blur en transiciones y animaciones curvas en menus emergentes."
+        ],
+        off: [
+          "Elimina persist.sys.advanced_visual_release del sistema.",
+          "Regresa a las capas, menus y Centro de Control de gama media de fabrica."
+        ]
+      },
+      en: {
+        title: "HyperOS 4 Visual Effects (Gen 5/6)",
+        on: [
+          "Enables HyperOS 4 shaders & layers: GlassBloom, MiBloomStroke, and MiColorAdjust.",
+          "Unlocks Control Center v5 style, transition Boost Blur, and curved popup menu animations."
+        ],
+        off: [
+          "Deletes persist.sys.advanced_visual_release from system properties.",
+          "Reverts to mid-range stock Control Center style, layers, and menu transitions."
+        ]
+      },
+      propsText: "persist.sys.advanced_visual_release",
+      isLiveOn: (live) => Number(live.advanced_visual_release || 0) >= 5,
+      liveSummary: (live) => `release=${live.advanced_visual_release || "unset"}`
+    },
+    {
+      key: "COMPUTILITY_V1",
+      group: 1,
+      es: {
+        title: "Computility V1 HIGH (Nivel 5/5)",
+        on: [
+          "Sube CPU/GPU Computility V1 de nivel 4 a 5 (HIGH).",
+          "Activa el shader GPU AGSL animado dinamico en el reproductor de musica / Super Isla y habilita todos los estilos en getRecentsLayoutStyleNums."
+        ],
+        off: [
+          "Devuelve persist.sys.computility.cpulevel y gpulevel al nivel 4 de fabrica.",
+          "El reproductor multimedia y Super Isla vuelven al fondo estatico sin shader AGSL animado."
+        ]
+      },
+      en: {
+        title: "Computility V1 HIGH (Level 5/5)",
+        on: [
+          "Raises Computility V1 CPU & GPU tier from level 4 to 5 (HIGH).",
+          "Enables the animated AGSL GPU music shader in media player / Super Island and full launcher recents style options."
+        ],
+        off: [
+          "Restores persist.sys.computility.cpulevel and gpulevel back to stock level 4.",
+          "Media player and Super Island fall back to static color backgrounds without AGSL animation."
+        ]
+      },
+      propsText: "persist.sys.computility.cpulevel · persist.sys.computility.gpulevel",
+      isLiveOn: (live) => live.computility_cpulevel === "5" && live.computility_gpulevel === "5",
+      liveSummary: (live) => `cpu=${live.computility_cpulevel || "?"}, gpu=${live.computility_gpulevel || "?"}`
+    },
+    {
+      key: "COMPUTILITY_V2_VISUAL",
+      group: 1,
+      es: {
+        title: "Computility V2 Visual HIGH_V2 (Nivel 3/3)",
+        on: [
+          "Desbloquea Recientes Apilados (Stacked Recents, estilo 2) nativos incluso en POCO Launcher stock.",
+          "Habilita fuentes variables en reloj de bloqueo, hasta 20 notificaciones en bloqueo, rotacion fluida en ventanas flotantes y perfil bloom_stroke de gama alta."
+        ],
+        off: [
+          "Devuelve computilityV2.gpulevel y devicelevel al nivel 2 de fabrica.",
+          "Vuelven solo las vistas Vertical/Cuadricula en POCO Launcher stock, sin fuente variable continua ni rotacion fluida avanzada."
+        ]
+      },
+      en: {
+        title: "Computility V2 Visual HIGH_V2 (Level 3/3)",
+        on: [
+          "Unlocks native Stacked Recents (layout style 2) even on stock POCO Launcher.",
+          "Enables lockscreen Variable Fonts, up to 20 lockscreen notifications, smooth floating window rotation, and high-tier MediaTek bloom_stroke profile."
+        ],
+        off: [
+          "Restores computilityV2.gpulevel and devicelevel back to stock level 2.",
+          "Reverts stock POCO Launcher to Vertical/Grid recents only, without continuous Variable Fonts or smooth freeform rotation."
+        ]
+      },
+      propsText: "persist.sys.computilityV2.gpulevel · persist.sys.computilityV2.devicelevel",
+      isLiveOn: (live) => live.computilityV2_gpulevel === "3" && live.computilityV2_devicelevel === "3",
+      liveSummary: (live) => `gpuV2=${live.computilityV2_gpulevel || "?"}, devV2=${live.computilityV2_devicelevel || "?"}`
+    },
+    {
+      key: "COMPUTILITY_V2_CPU",
+      group: 2,
+      es: {
+        title: "Computility V2 CPU Nivel 3 (Perfil Ultra RAM/ZRAM)",
+        on: [
+          "Sube persist.sys.computilityV2.cpulevel de 2 a 3.",
+          "Cambia los umbrales de UnifiedMemoryUtils (system_server): politicas de retencion en segundo plano, limites de procesos y agresividad ZRAM calibradas para gama Ultra (16 GB+)."
+        ],
+        off: [
+          "Mantiene persist.sys.computilityV2.cpulevel=2 (stock).",
+          "Conserva intacta la gestion original de RAM y ZRAM de Xiaomi para 12 GB y el Dimensity 8400-Ultra."
+        ]
+      },
+      en: {
+        title: "Computility V2 CPU Level 3 (Ultra RAM/ZRAM Profile)",
+        on: [
+          "Raises persist.sys.computilityV2.cpulevel from 2 to 3.",
+          "Changes UnifiedMemoryUtils (system_server) memory policies, background process retention, and ZRAM thresholds toward Ultra-tier (16 GB+) tuning."
+        ],
+        off: [
+          "Keeps persist.sys.computilityV2.cpulevel=2 (stock).",
+          "Preserves Xiaomi's original RAM and ZRAM calibration for 12 GB / Dimensity 8400-Ultra."
+        ]
+      },
+      propsText: "persist.sys.computilityV2.cpulevel",
+      isLiveOn: (live) => live.computilityV2_cpulevel === "3",
+      liveSummary: (live) => `cpuV2=${live.computilityV2_cpulevel || "?"}`
+    },
+    {
+      key: "FREEFORM_SHADOW",
+      group: 2,
+      es: {
+        title: "Sombras HWUI en ventanas flotantes",
+        on: [
+          "Activa persist.sys.device.freeform_hwui_shadow_supported=true en propiedades persistentes antes del inicio de SystemUI.",
+          "Renderiza sombras difuminadas dinamicas por hardware (HWUI) detras de ventanas flotantes y mini-ventanas."
+        ],
+        off: [
+          "Restaura persist.sys.device.freeform_hwui_shadow_supported=false (stock).",
+          "Elimina el pase extra de sombra HWUI en ventanas flotantes para ahorrar GPU y bateria."
+        ]
+      },
+      en: {
+        title: "Floating Window HWUI Shadows",
+        on: [
+          "Sets persist.sys.device.freeform_hwui_shadow_supported=true in persistent properties before SystemUI starts.",
+          "Renders dynamic hardware-accelerated (HWUI) drop shadows behind floating and mini windows."
+        ],
+        off: [
+          "Restores persist.sys.device.freeform_hwui_shadow_supported=false (stock).",
+          "Removes the extra HWUI shadow pass on floating windows for lower GPU load."
+        ]
+      },
+      propsText: "persist.sys.device.freeform_hwui_shadow_supported",
+      isLiveOn: (live) => live.freeform_hwui_shadow_supported === "true",
+      liveSummary: (live) => `shadow=${live.freeform_hwui_shadow_supported || "false"}`
+    },
+    {
+      key: "FREEFORM_CORNER",
+      group: 2,
+      es: {
+        title: "Esquinas redondeadas HWUI en ventanas flotantes",
+        on: [
+          "Activa persist.sys.device.freeform_hwui_corner_supported=true en MultiTaskingCornerShadowController (SystemUI).",
+          "Aplica recorte y suavizado antialiasing por hardware (HWUI) en bordes curvos al abrir, mover o redimensionar ventanas flotantes."
+        ],
+        off: [
+          "Restaura persist.sys.device.freeform_hwui_corner_supported=false (stock).",
+          "Usa el recorte estandar de superficie sin pase adicional de esquinas HWUI."
+        ]
+      },
+      en: {
+        title: "Floating Window HWUI Rounded Corners",
+        on: [
+          "Sets persist.sys.device.freeform_hwui_corner_supported=true in MultiTaskingCornerShadowController (SystemUI).",
+          "Applies hardware-accelerated (HWUI) corner clipping and smoothing when opening, dragging, or resizing floating windows."
+        ],
+        off: [
+          "Restores persist.sys.device.freeform_hwui_corner_supported=false (stock).",
+          "Uses standard surface clipping without the extra HWUI corner pass."
+        ]
+      },
+      propsText: "persist.sys.device.freeform_hwui_corner_supported",
+      isLiveOn: (live) => live.freeform_hwui_corner_supported === "true",
+      liveSummary: (live) => `corner=${live.freeform_hwui_corner_supported || "false"}`
+    }
+  ];
+
+  function showError(msg) {
+    const el = document.getElementById("errorBox");
+    if (!msg) {
+      el.classList.remove("show");
+      el.textContent = "";
+      return;
+    }
+    el.textContent = msg;
+    el.classList.add("show");
+  }
+
+  function toast(msg) {
+    if (window.ksu && typeof window.ksu.toast === "function") {
+      try { window.ksu.toast(msg); } catch (_) {}
+    }
+  }
+
+  function ksuExec(cmd) {
+    return new Promise((resolve, reject) => {
+      if (!window.ksu || typeof window.ksu.exec !== "function") {
+        reject(new Error(I18N[lang].noKsu));
+        return;
+      }
+      const cbName = "__visual_cb_" + Date.now() + "_" + Math.floor(Math.random() * 1e6);
+      let settled = false;
+      const timer = setTimeout(() => {
+        if (!settled) {
+          settled = true;
+          try { delete window[cbName]; } catch (_) {}
+          reject(new Error("Command timeout"));
+        }
+      }, 10000);
+
+      window[cbName] = function (errno, stdout, stderr) {
+        if (settled) return;
+        settled = true;
+        clearTimeout(timer);
+        try { delete window[cbName]; } catch (_) {}
+        if (Number(errno) === 0) {
+          resolve(stdout || "");
+        } else {
+          reject(new Error((stderr || stdout || ("Exit " + errno)).trim()));
+        }
+      };
+
+      try {
+        const ret = window.ksu.exec(cmd, "{}", cbName);
+        if (typeof ret === "string" && !settled) {
+          settled = true;
+          clearTimeout(timer);
+          try { delete window[cbName]; } catch (_) {}
+          resolve(ret);
+        }
+      } catch (e) {
+        try {
+          const syncOut = window.ksu.exec(cmd);
+          if (!settled) {
+            settled = true;
+            clearTimeout(timer);
+            try { delete window[cbName]; } catch (_) {}
+            resolve(typeof syncOut === "string" ? syncOut : "");
+          }
+        } catch (e2) {
+          if (!settled) {
+            settled = true;
+            clearTimeout(timer);
+            try { delete window[cbName]; } catch (_) {}
+            reject(e2 || e);
+          }
+        }
+      }
+    });
+  }
+
+  function runCtl(args) {
+    const shellCmd =
+      'CTL=/data/adb/modules/hos4_flagship_visual_rodin/visualctl.sh; ' +
+      '[ -f /data/adb/modules_update/hos4_flagship_visual_rodin/visualctl.sh ] && ' +
+      'CTL=/data/adb/modules_update/hos4_flagship_visual_rodin/visualctl.sh; ' +
+      'sh "$CTL" ' + args;
+    return ksuExec(shellCmd).then((out) => {
+      const txt = (out || "").trim();
+      if (!txt) return {};
+      const lines = txt.split(/\r?\n/);
+      return JSON.parse(lines[lines.length - 1]);
+    });
+  }
+
+  function isPendingFeature(f, cfg, live) {
+    const desired = Number(cfg[f.key]) === 1;
+    const active = f.isLiveOn(live);
+    if (desired !== active) return true;
+    if (touchedSinceBoot && (f.key === "FREEFORM_SHADOW" || f.key === "FREEFORM_CORNER")) {
+      return true;
+    }
+    return false;
+  }
+
+  function profileLabel(cfg, t) {
+    const keys = FEATURES.map((f) => f.key);
+    const activeCount = keys.reduce((acc, k) => acc + (Number(cfg[k]) === 1 ? 1 : 0), 0);
+    const isRec =
+      Number(cfg.BLUR) === 1 &&
+      Number(cfg.LIQUID_GLASS) === 1 &&
+      Number(cfg.VISUAL_GEN5) === 1 &&
+      Number(cfg.COMPUTILITY_V1) === 1 &&
+      Number(cfg.COMPUTILITY_V2_VISUAL) === 1 &&
+      Number(cfg.COMPUTILITY_V2_CPU) === 0 &&
+      Number(cfg.FREEFORM_SHADOW) === 0 &&
+      Number(cfg.FREEFORM_CORNER) === 0;
+    if (isRec) return { count: activeCount, id: "recommended", label: t.profRec };
+    if (activeCount === 8) return { count: activeCount, id: "all", label: t.profAll };
+    if (activeCount === 0) return { count: activeCount, id: "stock", label: t.profStock };
+    return { count: activeCount, id: "custom", label: t.profCustom };
+  }
+
+  function createFeatureCard(f, state, t) {
+    const cfg = state.config || {};
+    const live = state.live || {};
+    const isChecked = Number(cfg[f.key]) === 1;
+    const liveOn = f.isLiveOn(live);
+    const pending = isPendingFeature(f, cfg, live);
+    const copy = f[lang];
+
+    const card = document.createElement("div");
+    card.className = "toggle-card";
+
+    const head = document.createElement("div");
+    head.className = "toggle-head";
+
+    const titleWrap = document.createElement("div");
+    titleWrap.className = "toggle-title-wrap";
+
+    const h3 = document.createElement("h3");
+    h3.className = "toggle-title";
+    h3.textContent = copy.title;
+    titleWrap.appendChild(h3);
+
+    const badges = document.createElement("div");
+    badges.className = "badges";
+
+    const bDef = document.createElement("span");
+    bDef.className = "badge " + (f.group === 1 ? "b-rec" : "b-opt");
+    bDef.textContent = f.group === 1 ? t.badgeDefault : t.badgeOptional;
+    badges.appendChild(bDef);
+
+    const bLive = document.createElement("span");
+    if (pending) {
+      bLive.className = "badge b-pending";
+      bLive.textContent = t.livePending;
+    } else if (liveOn) {
+      bLive.className = "badge b-live-on";
+      bLive.textContent = t.liveOn;
+    } else {
+      bLive.className = "badge b-live-off";
+      bLive.textContent = t.liveOff;
+    }
+    badges.appendChild(bLive);
+    titleWrap.appendChild(badges);
+
+    const sw = document.createElement("label");
+    sw.className = "switch";
+    const inp = document.createElement("input");
+    inp.type = "checkbox";
+    inp.checked = isChecked;
+    inp.disabled = busy;
+    inp.addEventListener("change", () => onToggle(f.key, inp.checked ? 1 : 0));
+    const slider = document.createElement("span");
+    slider.className = "slider";
+    sw.appendChild(inp);
+    sw.appendChild(slider);
+
+    head.appendChild(titleWrap);
+    head.appendChild(sw);
+    card.appendChild(head);
+
+    const grid = document.createElement("div");
+    grid.className = "detail-grid";
+
+    const boxOn = document.createElement("div");
+    boxOn.className = "detail-box on" + (isChecked ? "" : " dimmed");
+    const lblOn = document.createElement("span");
+    lblOn.className = "detail-label";
+    lblOn.textContent = t.onHeader;
+    boxOn.appendChild(lblOn);
+    const ulOn = document.createElement("ul");
+    ulOn.className = "detail-list";
+    copy.on.forEach((line) => {
+      const li = document.createElement("li");
+      li.textContent = line;
+      ulOn.appendChild(li);
+    });
+    boxOn.appendChild(ulOn);
+
+    const boxOff = document.createElement("div");
+    boxOff.className = "detail-box off" + (isChecked ? " dimmed" : "");
+    const lblOff = document.createElement("span");
+    lblOff.className = "detail-label";
+    lblOff.textContent = t.offHeader;
+    boxOff.appendChild(lblOff);
+    const ulOff = document.createElement("ul");
+    ulOff.className = "detail-list";
+    copy.off.forEach((line) => {
+      const li = document.createElement("li");
+      li.textContent = line;
+      ulOff.appendChild(li);
+    });
+    boxOff.appendChild(ulOff);
+
+    grid.appendChild(boxOn);
+    grid.appendChild(boxOff);
+    card.appendChild(grid);
+
+    const foot = document.createElement("div");
+    foot.className = "prop-footer";
+    foot.textContent = `${f.propsText} | ${t.liveNowLabel}: ${f.liveSummary(live)}`;
+    card.appendChild(foot);
+
+    return card;
+  }
+
+  function render() {
+    const t = I18N[lang];
+    document.getElementById("hdrTitle").textContent = t.title;
+    document.getElementById("hdrSub").textContent = t.subtitle;
+    document.getElementById("langBtn").textContent = t.langBtn;
+    document.getElementById("rebootText").textContent = t.rebootBanner;
+    document.getElementById("rebootBtn").textContent = t.rebootBtn;
+    document.getElementById("modalTitle").textContent = t.modalTitle;
+    document.getElementById("modalDesc").textContent = t.modalDesc;
+    document.getElementById("modalCancel").textContent = t.modalCancel;
+    document.getElementById("modalConfirm").textContent = t.modalConfirm;
+    document.getElementById("pRecTitle").textContent = t.pRecTitle;
+    document.getElementById("pRecSub").textContent = t.pRecSub;
+    document.getElementById("pAllTitle").textContent = t.pAllTitle;
+    document.getElementById("pAllSub").textContent = t.pAllSub;
+    document.getElementById("pStockTitle").textContent = t.pStockTitle;
+    document.getElementById("pStockSub").textContent = t.pStockSub;
+    document.getElementById("sec1Title").textContent = t.sec1Title;
+    document.getElementById("sec1Desc").textContent = t.sec1Desc;
+    document.getElementById("sec2Title").textContent = t.sec2Title;
+    document.getElementById("sec2Desc").textContent = t.sec2Desc;
+    document.getElementById("sec2Warn").textContent = t.sec2Warn;
+
+    const state = currentState || {
+      rom: "-",
+      device: "rodin",
+      config: {
+        BLUR: 1, LIQUID_GLASS: 1, VISUAL_GEN5: 1, COMPUTILITY_V1: 1,
+        COMPUTILITY_V2_VISUAL: 1, COMPUTILITY_V2_CPU: 0, FREEFORM_SHADOW: 0, FREEFORM_CORNER: 0
+      },
+      live: {}
+    };
+
+    const cfg = state.config || {};
+    const live = state.live || {};
+    const prof = profileLabel(cfg, t);
+
+    document.getElementById("pillCount").textContent = `${prof.count} / 8 ${t.activeUnit}`;
+    document.getElementById("pillProfile").textContent = prof.label;
+    document.getElementById("pillDevice").textContent = `${state.rom || "-"} · ${state.device || "rodin"}`;
+
+    document.getElementById("presetRec").classList.toggle("active", prof.id === "recommended");
+    document.getElementById("presetAll").classList.toggle("active", prof.id === "all");
+    document.getElementById("presetStock").classList.toggle("active", prof.id === "stock");
+
+    const anyPending = touchedSinceBoot || FEATURES.some((f) => isPendingFeature(f, cfg, live));
+    document.getElementById("rebootBanner").classList.toggle("show", Boolean(currentState && anyPending));
+
+    const sec1 = document.getElementById("sec1List");
+    const sec2 = document.getElementById("sec2List");
+    sec1.innerHTML = "";
+    sec2.innerHTML = "";
+    sec1.style.display = "flex";
+    sec1.style.flexDirection = "column";
+    sec1.style.gap = "12px";
+    sec2.style.display = "flex";
+    sec2.style.flexDirection = "column";
+    sec2.style.gap = "12px";
+
+    FEATURES.forEach((f) => {
+      const card = createFeatureCard(f, state, t);
+      if (f.group === 1) sec1.appendChild(card);
+      else sec2.appendChild(card);
+    });
+  }
+
+  async function onToggle(key, val) {
+    if (busy) return;
+    busy = true;
+    touchedSinceBoot = true;
+    showError("");
+    render();
+    try {
+      currentState = await runCtl(`set ${key} ${val}`);
+      toast(I18N[lang].savedToast);
+    } catch (err) {
+      showError(String(err.message || err));
+    } finally {
+      busy = false;
+      render();
+    }
+  }
+
+  async function onPreset(mode) {
+    if (busy) return;
+    busy = true;
+    touchedSinceBoot = true;
+    showError("");
+    render();
+    try {
+      currentState = await runCtl(`preset ${mode}`);
+      toast(I18N[lang].savedToast);
+    } catch (err) {
+      showError(String(err.message || err));
+    } finally {
+      busy = false;
+      render();
+    }
+  }
+
+  async function refresh() {
+    showError("");
+    try {
+      currentState = await runCtl("status");
+    } catch (err) {
+      showError(String(err.message || err));
+    }
+    render();
+  }
+
+  document.getElementById("langBtn").addEventListener("click", () => {
+    lang = lang === "es" ? "en" : "es";
+    render();
+  });
+  document.getElementById("presetRec").addEventListener("click", () => onPreset("recommended"));
+  document.getElementById("presetAll").addEventListener("click", () => onPreset("all"));
+  document.getElementById("presetStock").addEventListener("click", () => onPreset("stock"));
+
+  const modal = document.getElementById("rebootModal");
+  document.getElementById("rebootBtn").addEventListener("click", () => modal.classList.add("show"));
+  document.getElementById("modalCancel").addEventListener("click", () => modal.classList.remove("show"));
+  document.getElementById("modalConfirm").addEventListener("click", async () => {
+    modal.classList.remove("show");
+    try {
+      await ksuExec(
+        'CTL=/data/adb/modules/hos4_flagship_visual_rodin/visualctl.sh; ' +
+        '[ -f /data/adb/modules_update/hos4_flagship_visual_rodin/visualctl.sh ] && ' +
+        'CTL=/data/adb/modules_update/hos4_flagship_visual_rodin/visualctl.sh; ' +
+        'sh "$CTL" reboot'
+      );
+    } catch (err) {
+      showError(String(err.message || err));
+    }
+  });
+
+  render();
+  refresh();
+})();
+</script>
+</body>
+</html>

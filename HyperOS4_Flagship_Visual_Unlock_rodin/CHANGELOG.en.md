@@ -4,8 +4,30 @@
 
 * **Module ID:** `hos4_flagship_visual_rodin`
 * **Authors:** [`como-cuando-que`](https://github.com/como-cuando-que) & **Antigravity**
-* **Target:** POCO X7 Pro (`rodin_eea`) — HyperOS 4 EEA (`OS4.0.1.0.XOJEUXM`, Android 17 / SDK 37)
-* **Latest Release:** [visual-v1.1](https://github.com/como-cuando-que/POCO-X7-Pro-HyperOS4-KSU-Modules/releases/tag/visual-v1.1)
+* **Target:** POCO X7 Pro (`rodin_eea` / `rodin_global`) — HyperOS 4 (`OS4.0.1.0.XOJEUXM` / `OS4.0.2.0.XOJMIXM`, Android 17 / SDK 37)
+* **Latest Release:** [visual-v2.0](https://github.com/como-cuando-que/POCO-X7-Pro-HyperOS4-KSU-Modules/releases/tag/visual-v2.0) · **Previous:** [visual-v1.1](https://github.com/como-cuando-que/POCO-X7-Pro-HyperOS4-KSU-Modules/releases/tag/visual-v1.1)
+
+---
+
+## `v2.0` (`versionCode=200`)
+
+### What's New & Changes
+* **Native KernelSU Next WebUI (`webroot/index.html`):**
+  * Individually toggle **8 switches** grouped into **Flagship Visual Engine** (5 enabled by default) and **Advanced / Experimental Options** (3 disabled by default).
+  * Every card explicitly explains **what is enabled when turned ON** and **what is disabled / restored to stock when turned OFF**, alongside live `getprop` values and status (`Active in system` / `Stock in system` / `Reboot pending`).
+  * Includes **3 one-tap presets** (**Recommended 5/8**, **Enable All 8/8**, **All Stock 0/8**), **ES/EN** toggle, automatic light/dark theme, and a reboot button.
+* **Unified Backend (`visualctl.sh`) & Persistent Config (`/data/adb/hos4_visual_unlock/config.conf`):**
+  * Preserves user choices across module updates.
+  * Added **3 optional advanced toggles** (disabled by default):
+    1. `COMPUTILITY_V2_CPU`: raises `persist.sys.computilityV2.cpulevel` to `3` (Ultra-tier `UnifiedMemoryUtils` RAM/ZRAM thresholds).
+    2. `FREEFORM_SHADOW`: sets `persist.sys.device.freeform_hwui_shadow_supported=true` in persistent properties before `SystemUI` starts (fixes the `v1.0` limitation where `load_persist_props` overwrote `post-fs-data`).
+    3. `FREEFORM_CORNER`: sets `persist.sys.device.freeform_hwui_corner_supported=true` (HWUI rounded corners in `MultiTaskingCornerShadowController`).
+  * Dynamic `module.prop` description counter, console summary in `action.sh`, post-boot sync in `service.sh`, and zero-trace cleanup in `uninstall.sh`.
+* **Live-verified (`OS4.0.2.0.XOJMIXM`, `rodin_global`):** default `5/8` profile active (`advanced_visual_release=6`, `computility=5/5`, `computilityV2=3/3/2`), `visualctl.sh` (`status`, `set`, `preset`) validated with valid JSON, `SELinux=Enforcing`, `0` tombstones, `0` ANRs, and `0` (`E`/`F`) crashes.
+
+### Integrity
+* **File:** `HyperOS4_Flagship_Visual_Unlock_rodin_v2.0.zip` (`17,522 B`)
+* **SHA-256:** `a54edce4f9be904679c47536fd0a4def49004863626468fd7a6292207d5d7d95`
 
 ---
 

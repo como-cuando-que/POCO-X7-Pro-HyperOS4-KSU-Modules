@@ -1,6 +1,9 @@
 #!/system/bin/sh
-# Clean uninstall:
-# 1) Remove any persistent entries created by the system/launcher for the Nivel 1 keys
+# Desinstalacion sin rastros:
+# 1) Borra la configuracion persistente del modulo
+rm -rf /data/adb/hos4_visual_unlock 2>/dev/null || true
+
+# 2) Elimina las entradas persistentes creadas por el sistema/launcher para Nivel 1
 RP=""
 for candidate in /data/adb/ksu/bin/resetprop /data/adb/ap/bin/resetprop /sbin/resetprop /system/bin/resetprop; do
   if [ -x "$candidate" ]; then
@@ -18,7 +21,7 @@ if [ -n "$RP" ]; then
   "$RP" -p -d persist.sys.background_blur_setting 2>/dev/null || true
 fi
 
-# 2) Drop a self-deleting one-shot script to clear Secure settings on next full boot
+# 3) Script one-shot autolimpiable para devolver propiedades persistentes freeform y Settings.Secure al estado stock
 mkdir -p /data/adb/service.d 2>/dev/null || true
 cat << 'CLEANEOF' > /data/adb/service.d/cleanup_hos4_visual_once.sh
 #!/system/bin/sh
@@ -28,6 +31,8 @@ while [ "$(getprop sys.boot_completed)" != "1" ] && [ "$i" -lt 60 ]; do
   i=$((i + 1))
 done
 sleep 3
+setprop persist.sys.device.freeform_hwui_shadow_supported false >/dev/null 2>&1 || true
+setprop persist.sys.device.freeform_hwui_corner_supported false >/dev/null 2>&1 || true
 settings delete secure background_blur_enable >/dev/null 2>&1 || true
 settings delete secure material_style >/dev/null 2>&1 || true
 settings delete secure material_style_selected >/dev/null 2>&1 || true
