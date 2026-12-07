@@ -1,32 +1,10 @@
 #!/system/bin/sh
-# Controlador de configuracion, propiedades y estado para HyperOS 4 Flagship Visual Unlock (rodin) v2.0
+# Controlador de configuracion, propiedades y estado para HyperOS 4 Flagship Visual Unlock (rodin) v2.0.1
 
 CONF_DIR="/data/adb/hos4_visual_unlock"
 CONF_FILE="$CONF_DIR/config.conf"
 MODDIR="${0%/*}"
 [ "$MODDIR" = "$0" ] && MODDIR="."
-
-find_resetprop() {
-  for candidate in /data/adb/ksu/bin/resetprop /data/adb/ksu/bin/ksud /data/adb/ap/bin/resetprop /sbin/resetprop /system/bin/resetprop; do
-    if [ -x "$candidate" ]; then
-      if [ "${candidate##*/}" = "ksud" ]; then
-        echo "$candidate resetprop"
-      else
-        echo "$candidate"
-      fi
-      return 0
-    fi
-  done
-  command -v resetprop 2>/dev/null || true
-}
-
-RP="$(find_resetprop)"
-
-rp_run() {
-  [ -n "$RP" ] || return 1
-  # shellcheck disable=SC2086
-  $RP "$@"
-}
 
 reset_defaults() {
   BLUR=1
@@ -91,30 +69,39 @@ ensure_config() {
 sync_persistent_props() {
   if [ "$FREEFORM_SHADOW" = "1" ]; then
     setprop persist.sys.device.freeform_hwui_shadow_supported true 2>/dev/null || true
-    [ "$(getprop persist.sys.device.freeform_hwui_shadow_supported)" != "true" ] && rp_run persist.sys.device.freeform_hwui_shadow_supported true 2>/dev/null || true
   else
     setprop persist.sys.device.freeform_hwui_shadow_supported false 2>/dev/null || true
-    [ "$(getprop persist.sys.device.freeform_hwui_shadow_supported)" != "false" ] && rp_run persist.sys.device.freeform_hwui_shadow_supported false 2>/dev/null || true
   fi
 
   if [ "$FREEFORM_CORNER" = "1" ]; then
     setprop persist.sys.device.freeform_hwui_corner_supported true 2>/dev/null || true
-    [ "$(getprop persist.sys.device.freeform_hwui_corner_supported)" != "true" ] && rp_run persist.sys.device.freeform_hwui_corner_supported true 2>/dev/null || true
   else
     setprop persist.sys.device.freeform_hwui_corner_supported false 2>/dev/null || true
-    [ "$(getprop persist.sys.device.freeform_hwui_corner_supported)" != "false" ] && rp_run persist.sys.device.freeform_hwui_corner_supported false 2>/dev/null || true
   fi
 
-  if [ "$BLUR" = "0" ]; then
-    rp_run -p -d persist.sys.background_blur_supported 2>/dev/null || true
-    rp_run -p -d persist.sys.background_blur_status_default 2>/dev/null || true
-    rp_run -p -d persist.sys.background_blur_setting 2>/dev/null || true
+  if [ "$BLUR" = "1" ]; then
+    setprop persist.sys.background_blur_supported true 2>/dev/null || true
+    setprop persist.sys.background_blur_status_default true 2>/dev/null || true
+  else
+    setprop persist.sys.background_blur_supported false 2>/dev/null || true
+    setprop persist.sys.background_blur_status_default false 2>/dev/null || true
+    setprop persist.sys.background_blur_setting 0 2>/dev/null || true
   fi
-  if [ "$LIQUID_GLASS" = "0" ]; then
-    rp_run -p -d persist.sys.bionic_material_supported 2>/dev/null || true
+
+  if [ "$LIQUID_GLASS" = "1" ]; then
+    setprop persist.sys.bionic_material_supported true 2>/dev/null || true
+  else
+    setprop persist.sys.bionic_material_supported false 2>/dev/null || true
   fi
-  if [ "$VISUAL_GEN5" = "0" ]; then
-    rp_run -p -d persist.sys.advanced_visual_release 2>/dev/null || true
+
+  if [ "$VISUAL_GEN5" = "1" ]; then
+    cur_avr="$(getprop persist.sys.advanced_visual_release 2>/dev/null)"
+    case "$cur_avr" in
+      5|6) ;;
+      *) setprop persist.sys.advanced_visual_release 5 2>/dev/null || true ;;
+    esac
+  else
+    setprop persist.sys.advanced_visual_release 0 2>/dev/null || true
   fi
 }
 

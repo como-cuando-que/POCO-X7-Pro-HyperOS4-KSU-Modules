@@ -8,7 +8,7 @@ CONF_FILE="/data/adb/hos4_visual_unlock/config.conf"
 sh "$MODDIR/visualctl.sh" ensure >/dev/null 2>&1 || true
 
 echo "===================================================="
-echo " HyperOS 4 Flagship Visual Unlock (rodin) v2.0"
+echo " HyperOS 4 Flagship Visual Unlock (rodin) v2.0.1"
 echo "===================================================="
 if [ -f "$CONF_FILE" ]; then
   echo "--- Configuracion guardada ($CONF_FILE) ---"

@@ -33,7 +33,11 @@
 ## 2. HyperOS 4 Flagship Visual Unlock (`rodin`)
 
 * **ID:** `hos4_flagship_visual_rodin`
-* **Release actual:** [visual-v2.0](https://github.com/como-cuando-que/POCO-X7-Pro-HyperOS4-KSU-Modules/releases/tag/visual-v2.0) · **Archivos:** [Carpeta](./HyperOS4_Flagship_Visual_Unlock_rodin/) · **Detalle:** [CHANGELOG.md](./HyperOS4_Flagship_Visual_Unlock_rodin/CHANGELOG.md)
+* **Release actual:** [visual-v2.0.1](https://github.com/como-cuando-que/POCO-X7-Pro-HyperOS4-KSU-Modules/releases/tag/visual-v2.0.1) · **Archivos:** [Carpeta](./HyperOS4_Flagship_Visual_Unlock_rodin/) · **Detalle:** [CHANGELOG.md](./HyperOS4_Flagship_Visual_Unlock_rodin/CHANGELOG.md)
+
+### `v2.0.1` (`versionCode=201`)
+* **Hotfix crítico (`persistent_properties`):** eliminadas todas las llamadas `resetprop -p -d` y `--delete` en `post-fs-data.sh`, `visualctl.sh` y `uninstall.sh` (en KernelSU Next `v3.4.2` / Android 17 reescribía `/data/property/persistent_properties` en modo `0666` provocando la pérdida de propiedades persistentes no relacionadas como `extm`, `traced` o `adbinstall`). Reemplazado por `resetprop -n` en memoria + `setprop` nativo de Android, manteniendo `0600`.
+* Actualizado el indicador de reinicio pendiente en WebUI (`webroot/index.html`) para `BLUR`, `LIQUID_GLASS` y `VISUAL_GEN5`.
 
 ### `v2.0` (`versionCode=200`)
 * Añadida **WebUI nativa en KernelSU Next** (`webroot/index.html`) + controlador `visualctl.sh` y configuración persistente (`/data/adb/hos4_visual_unlock/config.conf`) para alternar individualmente **8 interruptores** (5 recomendados activos por defecto + 3 opcionales desactivados por defecto: `COMPUTILITY_V2_CPU`, `FREEFORM_SHADOW`, `FREEFORM_CORNER`), con explicación de qué activa y qué desactiva cada interruptor, selector ES/EN, tema claro/oscuro y 3 perfiles rápidos (`5/8`, `8/8`, `0/8`).

@@ -1,5 +1,5 @@
 #!/system/bin/sh
-# HyperOS 4 Flagship Visual Unlock (rodin) v2.0 - WebUI Configurable
+# HyperOS 4 Flagship Visual Unlock (rodin) v2.0.1 - WebUI Configurable
 
 DEV="$(getprop ro.product.device)"
 SDK="$(getprop ro.build.version.sdk)"
@@ -8,7 +8,7 @@ HAD_CONF=0
 [ -f "$CONF_FILE" ] && HAD_CONF=1
 
 ui_print "===================================================="
-ui_print " HyperOS 4 Flagship Visual Unlock (rodin) v2.0"
+ui_print " HyperOS 4 Flagship Visual Unlock (rodin) v2.0.1"
 ui_print " WebUI Configurable + Perfil Recomendado"
 ui_print "===================================================="
 ui_print "- Device: ${DEV:-unknown} | SDK: ${SDK:-unknown}"

@@ -1,6 +1,6 @@
 id=hos4_flagship_visual_rodin
 name=HyperOS 4 Flagship Visual Unlock (rodin)
-version=v2.0
-versionCode=200
+version=v2.0.1
+versionCode=201
 author=como-cuando-que & Antigravity
 description=[5/8 activas · Perfil Recomendado] Motor visual Flagship HyperOS 4 con interfaz WebUI configurable (abre WebUI en KernelSU Next para elegir funciones).

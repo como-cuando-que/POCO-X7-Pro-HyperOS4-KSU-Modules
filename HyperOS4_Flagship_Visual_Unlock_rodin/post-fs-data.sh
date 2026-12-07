@@ -57,18 +57,15 @@ if [ "$BLUR" = "1" ]; then
   rp -n persist.sys.background_blur_supported true
   rp -n persist.sys.background_blur_status_default true
 else
-  rp -p -d persist.sys.background_blur_supported 2>/dev/null || true
-  rp -p -d persist.sys.background_blur_status_default 2>/dev/null || true
-  rp -p -d persist.sys.background_blur_setting 2>/dev/null || true
   rp -n persist.sys.background_blur_supported false
   rp -n persist.sys.background_blur_status_default false
+  rp -n persist.sys.background_blur_setting 0
 fi
 
 # 2. Vidrio Liquido / Bionic Material
 if [ "$LIQUID_GLASS" = "1" ]; then
   rp -n persist.sys.bionic_material_supported true
 else
-  rp -p -d persist.sys.bionic_material_supported 2>/dev/null || true
   rp -n persist.sys.bionic_material_supported false
 fi
 
@@ -76,8 +73,7 @@ fi
 if [ "$VISUAL_GEN5" = "1" ]; then
   rp -n persist.sys.advanced_visual_release 5
 else
-  rp -p -d persist.sys.advanced_visual_release 2>/dev/null || true
-  rp --delete persist.sys.advanced_visual_release 2>/dev/null || true
+  rp -n persist.sys.advanced_visual_release 0
 fi
 
 # 4. Computility V1 HIGH (5/5)

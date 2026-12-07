@@ -504,7 +504,7 @@
       <button class="lang-btn" id="langBtn" type="button">EN</button>
     </div>
     <div class="meta-row">
-      <span class="pill accent" id="pillVer">v2.0</span>
+      <span class="pill accent" id="pillVer">v2.0.1</span>
       <span class="pill" id="pillCount">... / 8 activas</span>
       <span class="pill" id="pillProfile">...</span>
       <span class="pill" id="pillDevice">Detectando...</span>
@@ -717,7 +717,7 @@
           "Activa el estilo v5 en Centro de Control, Boost Blur en transiciones y animaciones curvas en menus emergentes."
         ],
         off: [
-          "Elimina persist.sys.advanced_visual_release del sistema.",
+          "Fija persist.sys.advanced_visual_release=0 (stock).",
           "Regresa a las capas, menus y Centro de Control de gama media de fabrica."
         ]
       },
@@ -728,7 +728,7 @@
           "Unlocks Control Center v5 style, transition Boost Blur, and curved popup menu animations."
         ],
         off: [
-          "Deletes persist.sys.advanced_visual_release from system properties.",
+          "Sets persist.sys.advanced_visual_release=0 (stock).",
           "Reverts to mid-range stock Control Center style, layers, and menu transitions."
         ]
       },
@@ -975,7 +975,7 @@
     const desired = Number(cfg[f.key]) === 1;
     const active = f.isLiveOn(live);
     if (desired !== active) return true;
-    if (touchedSinceBoot && (f.key === "FREEFORM_SHADOW" || f.key === "FREEFORM_CORNER")) {
+    if (touchedSinceBoot && (f.key === "FREEFORM_SHADOW" || f.key === "FREEFORM_CORNER" || f.key === "BLUR" || f.key === "LIQUID_GLASS" || f.key === "VISUAL_GEN5")) {
       return true;
     }
     return false;

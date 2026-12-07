@@ -5,7 +5,21 @@
 * **ID del módulo:** `hos4_flagship_visual_rodin`
 * **Autores:** [`como-cuando-que`](https://github.com/como-cuando-que) & **Antigravity**
 * **Entorno objetivo:** POCO X7 Pro (`rodin_eea` / `rodin_global`) — HyperOS 4 (`OS4.0.1.0.XOJEUXM` / `OS4.0.2.0.XOJMIXM`, Android 17 / SDK 37)
-* **Release actual:** [visual-v2.0](https://github.com/como-cuando-que/POCO-X7-Pro-HyperOS4-KSU-Modules/releases/tag/visual-v2.0) · **Anterior:** [visual-v1.1](https://github.com/como-cuando-que/POCO-X7-Pro-HyperOS4-KSU-Modules/releases/tag/visual-v1.1)
+* **Release actual:** [visual-v2.0.1](https://github.com/como-cuando-que/POCO-X7-Pro-HyperOS4-KSU-Modules/releases/tag/visual-v2.0.1) · **Anterior:** [visual-v2.0](https://github.com/como-cuando-que/POCO-X7-Pro-HyperOS4-KSU-Modules/releases/tag/visual-v2.0)
+
+---
+
+## `v2.0.1` (`versionCode=201`)
+
+### Corrección crítica (Hotfix)
+* **Eliminación total de `resetprop -p -d` y `--delete` en `post-fs-data.sh`, `visualctl.sh` y `uninstall.sh`:**
+  * Al desactivar interruptores como `BLUR=0` o `LIQUID_GLASS=0`, `ksud resetprop -p -d` reescribía `/data/property/persistent_properties` con permisos `0666` en KernelSU Next `v3.4.2` / Android 17, provocando que `init` descartara propiedades persistentes previas del usuario (`persist.miui.extm.enable=0`, `persist.traced.enable=0`, `persist.security.adbinstall=1`, etc.).
+  * Ahora `post-fs-data.sh` inyecta únicamente propiedades en memoria con **`resetprop -n`**, y tanto `visualctl.sh` como `cleanup_hos4_visual_once.sh` (`uninstall.sh`) sincronizan propiedades persistentes usando exclusivamente **`setprop` nativo de Android** (atómico vía `init`, manteniendo `/data/property/persistent_properties` intacto en modo `0600`).
+* **WebUI (`webroot/index.html`):** marca también `BLUR`, `LIQUID_GLASS` y `VISUAL_GEN5` con estado de reinicio pendiente en cuanto se modifican en la sesión actual y actualiza el texto de `VISUAL_GEN5` (`advanced_visual_release=0`).
+
+### Integridad
+* **Archivo:** `HyperOS4_Flagship_Visual_Unlock_rodin_v2.0.1.zip` (`17,211 B`)
+* **SHA-256:** `ab1478a290bca1ac853267b1749879f2e84fd5f0c086a6d05a3d2219f1c53192`
 
 ---
 

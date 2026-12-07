@@ -5,7 +5,21 @@
 * **Module ID:** `hos4_flagship_visual_rodin`
 * **Authors:** [`como-cuando-que`](https://github.com/como-cuando-que) & **Antigravity**
 * **Target:** POCO X7 Pro (`rodin_eea` / `rodin_global`) — HyperOS 4 (`OS4.0.1.0.XOJEUXM` / `OS4.0.2.0.XOJMIXM`, Android 17 / SDK 37)
-* **Latest Release:** [visual-v2.0](https://github.com/como-cuando-que/POCO-X7-Pro-HyperOS4-KSU-Modules/releases/tag/visual-v2.0) · **Previous:** [visual-v1.1](https://github.com/como-cuando-que/POCO-X7-Pro-HyperOS4-KSU-Modules/releases/tag/visual-v1.1)
+* **Latest Release:** [visual-v2.0.1](https://github.com/como-cuando-que/POCO-X7-Pro-HyperOS4-KSU-Modules/releases/tag/visual-v2.0.1) · **Previous:** [visual-v2.0](https://github.com/como-cuando-que/POCO-X7-Pro-HyperOS4-KSU-Modules/releases/tag/visual-v2.0)
+
+---
+
+## `v2.0.1` (`versionCode=201`)
+
+### Critical Hotfix
+* **Completely removed `resetprop -p -d` and `--delete` from `post-fs-data.sh`, `visualctl.sh`, and `uninstall.sh`:**
+  * Turning off toggles such as `BLUR=0` or `LIQUID_GLASS=0` caused `ksud resetprop -p -d` to rewrite `/data/property/persistent_properties` with `0666` permissions on KernelSU Next `v3.4.2` / Android 17, making `init` discard unrelated persistent properties (`persist.miui.extm.enable=0`, `persist.traced.enable=0`, `persist.security.adbinstall=1`, etc.).
+  * `post-fs-data.sh` now performs memory-only overrides exclusively via **`resetprop -n`**, while `visualctl.sh` and `cleanup_hos4_visual_once.sh` (`uninstall.sh`) update persistent properties strictly through **Android's native `setprop`** (atomic via `init`, preserving `/data/property/persistent_properties` at `0600`).
+* **WebUI (`webroot/index.html`):** also flags `BLUR`, `LIQUID_GLASS`, and `VISUAL_GEN5` as reboot-pending when changed during the current session and updates the `VISUAL_GEN5` OFF label (`advanced_visual_release=0`).
+
+### Integrity
+* **File:** `HyperOS4_Flagship_Visual_Unlock_rodin_v2.0.1.zip` (`17,211 B`)
+* **SHA-256:** `ab1478a290bca1ac853267b1749879f2e84fd5f0c086a6d05a3d2219f1c53192`
 
 ---
 
