@@ -1,6 +1,6 @@
 #!/system/bin/sh
-# HyperOS 4 Official Launcher for POCO (rodin) v1.0
-# Monta com.miui.home oficial (RELEASE-8.01.03.330-261102-11241730-R) en /product/priv-app/MiuiHome,
+# HyperOS 4 Official Launcher for POCO (rodin) v1.1
+# Monta com.miui.home oficial (RELEASE-8.01.03.1383-261207-12101349-R) en /product/priv-app/MiuiHome,
 # oculta /product/priv-app/MiLauncherGlobal via whiteout no destructivo y fija ro.miui.product.home=com.miui.home.
 
 SKIPUNZIP=0
@@ -10,8 +10,8 @@ XML_SRC="$MODPATH/system/product/etc/permissions/privapp-permissions-com.miui.ho
 WO_TARGET="$MODPATH/system/product/priv-app/MiLauncherGlobal"
 
 ui_print "===================================================="
-ui_print "  HyperOS 4 Official Launcher for POCO (v1.0)"
-ui_print "  APK: com.miui.home RELEASE-8.01.03.330 (oficial)"
+ui_print "  HyperOS 4 Official Launcher for POCO (v1.1)"
+ui_print "  APK: com.miui.home RELEASE-8.01.03.1383 (oficial)"
 ui_print "===================================================="
 
 # 1. Verificar archivos internos del modulo
@@ -19,7 +19,7 @@ if [ ! -f "$APK_SRC" ] || [ ! -f "$XML_SRC" ]; then
   abort "! Error: faltan archivos internos del modulo (MiuiHome.apk o XML privapp)."
 fi
 
-# 2. Verificar entorno HyperOS 4 (runtime Rust v5 obligatorio para 8.01.03.330)
+# 2. Verificar entorno HyperOS 4 (runtime Rust v5 obligatorio para 8.01.03.1383)
 if [ ! -f /system_ext/framework/hyperos.rustruntime.jar ] && ! pm list libraries 2>/dev/null | grep -q "hyperos\.rustruntime\.v5"; then
   abort "! Error: no se detecto hyperos.rustruntime.v5. Este launcher requiere HyperOS 4."
 fi
@@ -76,7 +76,7 @@ if [ "$(getprop sys.boot_completed)" = "1" ] && command -v cmd >/dev/null 2>&1; 
   esac
 fi
 
-# 8. Limpiar cache de escaneo de PackageManager para MiuiHome y MiLauncherGlobal
+# 8. Limpiar cache de escaneo de PackageManager y Dalvik/ART para MiuiHome y MiLauncherGlobal
 cleared=0
 for f in /data/system/package_cache/*/*; do
   case "$f" in
@@ -85,6 +85,7 @@ for f in /data/system/package_cache/*/*; do
       ;;
   esac
 done
+rm -rf /data/dalvik-cache/arm64/*MiuiHome* 2>/dev/null || true
 
 ui_print "- Propiedad: ro.miui.product.home=com.miui.home (system.prop)"
 ui_print "- Permisos : 42 privapp-permissions para Android 17 (enforce)"

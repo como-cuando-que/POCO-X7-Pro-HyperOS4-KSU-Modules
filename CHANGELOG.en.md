@@ -105,7 +105,13 @@
 ## 6. HyperOS 4 Official Launcher for POCO (`rodin`)
 
 * **ID:** `hos4_official_launcher_rodin`
-* **Latest Release:** [launcher-v1.0](https://github.com/como-cuando-que/POCO-X7-Pro-HyperOS4-KSU-Modules/releases/tag/launcher-v1.0) · **Files:** [Folder](./HyperOS4_Official_Launcher_rodin/) · **Details:** [CHANGELOG.en.md](./HyperOS4_Official_Launcher_rodin/CHANGELOG.en.md)
+* **Latest Release:** [launcher-v1.1](https://github.com/como-cuando-que/POCO-X7-Pro-HyperOS4-KSU-Modules/releases/tag/launcher-v1.1) *(previous: [launcher-v1.0](https://github.com/como-cuando-que/POCO-X7-Pro-HyperOS4-KSU-Modules/releases/tag/launcher-v1.0))* · **Files:** [Folder](./HyperOS4_Official_Launcher_rodin/) · **Details:** [CHANGELOG.en.md](./HyperOS4_Official_Launcher_rodin/CHANGELOG.en.md)
+
+### `v1.1` (`versionCode=110`)
+* Updated unmodified official **`com.miui.home`** from `RELEASE-8.01.03.330-261102-11241730-R` (`801030330`) to **`RELEASE-8.01.03.1383-261207-12101349-R`** (`801031383`, `63,782,756 B`, official Xiaomi cert `CN=MIUI, O=Xiaomi` SHA-1 `7B6DC7079C34739CE81159719FB5EB61D2A03225`, `944/944` valid `MANIFEST.MF` hashes, `hyperos.rustruntime.v5`, 80+ locales).
+* Audited against live `OS4.0.2.0.XOJMIXM`: `+2` non-privileged permissions (`BIND_CONTINUITY_SERVICE`, `FULLSCREEN_GESTURE_EXIT`), `0` missing privileged permissions (42-entry `privapp-permissions-com.miui.home.xml` remains complete).
+* Added `/data/dalvik-cache/arm64/*MiuiHome*` cleanup in `customize.sh` for clean in-place upgrades from `v1.0`.
+* Live-verified on `OS4.0.2.0.XOJMIXM` + `EVONIX 4.6.1` + `Hybrid Mount v6.2.6`: `ro.miui.product.home = com.miui.home`, `HOME = com.miui.home`, `com.miui.home` running (`801031383`), `/product/priv-app/MiLauncherGlobal` hidden, `78` install permissions granted (`0` denied), `whiteouts=3, opaque=0`, `degraded=false`, `SELinux=Enforcing`, `0` `privapp` errors, `0` crashes, and `0` tombstones.
 
 ### `v1.0` (`versionCode=100`)
 * Initial release for POCO X7 Pro (`rodin_eea`) on HyperOS 4 EEA (`OS4.0.1.0.XOJEUXM`, Android 17), replacing POCO Launcher with the **unmodified official Xiaomi-signed HyperOS 4 Launcher** (`com.miui.home` **`RELEASE-8.01.03.330-261102-11241730-R`**, `hyperos.rustruntime.v5`, no `DisableApkVerification` required).

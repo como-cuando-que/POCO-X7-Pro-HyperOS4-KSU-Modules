@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Complete Android 17 (enforce) privapp-permissions allowlist for official
-     HyperOS 4 Launcher (com.miui.home RELEASE-8.01.03.330-261102-11241730-R)
-     verified live against OS4.0.1.0.XOJEUXM (36 active privileged + 6 optional MIUI app permissions). -->
+     HyperOS 4 Launcher (com.miui.home RELEASE-8.01.03.1383-261207-12101349-R)
+     verified live against OS4.0.1.0.XOJEUXM & OS4.0.2.0.XOJMIXM (42 privileged/optional MIUI app permissions). -->
 <permissions>
     <privapp-permissions package="com.miui.home">
         <permission name="android.miui.permission.SHELL" />
