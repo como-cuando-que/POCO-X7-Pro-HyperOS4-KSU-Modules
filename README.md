@@ -198,4 +198,4 @@ Desinstala el módulo desde **KernelSU Next → Módulos** y reinicia. Los 8 mó
 | `HyperOS4_SorryGoogle_Placeholders_rodin_v1.1.zip` | `371,334 B` | `aa0e4c52a0a55a736dbf6a97c270747b216b3d566eb6e2a831d644de9103dfa3` |
 | `HyperOS4_Official_Launcher_rodin_v1.0.zip` | `29,097,558 B` | `f929ff3326e24907a125b8279366f3fbe91a9ed952c8fd18a2841aa3e8efe005` |
 | `HyperOS4_RustLauncherMod_v1.4_POCO_Fix.zip` | `37,207,968 B` | `6f72f2bd907f251dc5ec6b49ec0b7f1e17aa88bf436ac7648273a4f2e8504155` |
-| `HyperOS4_OptiHyperOS_AOSP_rodin_v2.3.zip` | `13,052 B` | `2465ea487970d3c7ca280037c16bc9f03ac9b93bd44838d3aa7992f340626fbb` |
+| `HyperOS4_OptiHyperOS_AOSP_rodin_v2.3.zip` | `13,068 B` | `f19ae6371c09ac5694a53435aa8866e2ab39c67353e532e86ff5a6c77b5cf486` |

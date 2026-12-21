@@ -23,5 +23,5 @@
 * **Verificado en vivo en `OS4.0.2.0.XOJMIXM` + `EVONIX 4.6.1`:** `0` montajes (`OPTI_MOUNTS=0`, SUSFS-safe), correspondencia 1:1 en VM (`swappiness=60`, `vfs=60`, `page-cluster=0`, `stat_interval=10`), LMKD/ART/props, UFS `iostats=0`/`add_random=0` (ADIOS/CPQ intactos), CPU `uclamp` (`background max=30.00`, `system-background max=40.00`), Doze, Phantom Procs/Freezer, `is_smart_fps=1`, `sconfig=-1`, `SELinux=Enforcing` y `0` errores.
 
 ### Integridad
-* **Archivo:** `HyperOS4_OptiHyperOS_AOSP_rodin_v2.3.zip` (`13,052 B`)
-* **SHA-256:** `2465ea487970d3c7ca280037c16bc9f03ac9b93bd44838d3aa7992f340626fbb`
+* **Archivo:** `HyperOS4_OptiHyperOS_AOSP_rodin_v2.3.zip` (`13,068 B`)
+* **SHA-256:** `f19ae6371c09ac5694a53435aa8866e2ab39c67353e532e86ff5a6c77b5cf486`
