@@ -1,0 +1,45 @@
+# OptiHyperOS 4 v2.3 - system.prop (AOSP-Clean Efficiency)
+# POCO X7 Pro (rodin) - HyperOS 4.0.2.0.XOJMIXM + Kernel EVONIX 4.6.1 (Android 17)
+#
+# Solo ajustes reales verificados en vivo (sin redundancias con HOS4/EVONIX, sin
+# debug.sf.enable_gl_backpressure=1 en Mali-G720 y sin placebos heredados).
+# La limpieza de apps/daemons vive en POCO-X7-Pro-HyperOS4-Debloat-Optimize v1.4.1.
+
+# --- Android 17 LMKD & zRAM (corrige umbrales agresivos stock en 12GB ZRAM) ---
+# Stock live: psi_partial=70, psi_complete=50, thrashing=30, decay=2, swap_free_low=30
+ro.zram_backing_device_min_free_mb=1536
+ro.lmk.medium=700
+ro.lmk.use_psi=true
+ro.lmk.kill_heaviest_task=true
+ro.lmk.psi_partial_stall_ms=100
+ro.lmk.psi_complete_stall_ms=700
+ro.lmk.thrashing_limit=100
+ro.lmk.thrashing_limit_decay=25
+ro.lmk.swap_free_low_percentage=10
+persist.device_config.lmkd_native.kill_heaviest_task=true
+persist.device_config.lmkd_native.psi_partial_stall_ms=100
+persist.device_config.lmkd_native.psi_complete_stall_ms=700
+persist.device_config.lmkd_native.thrashing_limit=100
+persist.device_config.lmkd_native.thrashing_limit_decay=25
+persist.device_config.lmkd_native.swap_free_low_percentage=10
+
+# --- ART / Dalvik (valores distintos o ausentes en HOS 4.0.2.0) ---
+dalvik.vm.systemuicompilerfilter=speed
+dalvik.vm.heapstartsize=16m
+dalvik.vm.madvise.vdexfile.size=31457280
+dalvik.vm.madvise.odexfile.size=31457280
+dalvik.vm.madvise.artfile.size=0
+dalvik.vm.debug.alloc=0
+
+# --- Almacenamiento, SurfaceFlinger y trazas limpias ---
+persist.fsck.disable_linear_lookup=on
+debug.sf.enable_transaction_tracing=false
+persist.sys.strictmode.disable=true
+ro.input.video_enabled=false
+
+# --- Wi-Fi, anuncios y reportes ---
+wifi.supplicant_scan_interval=120
+ro.miui.ads.disabled=1
+profiler.force_disable_ulog=1
+profiler.force_disable_err_rpt=1
+ro.config.nocheckin=1

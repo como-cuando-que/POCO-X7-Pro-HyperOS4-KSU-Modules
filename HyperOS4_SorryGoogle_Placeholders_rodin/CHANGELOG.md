@@ -4,8 +4,24 @@
 
 * **ID del módulo:** `hos4_sorry_google_placeholders`
 * **Autores:** [`como-cuando-que`](https://github.com/como-cuando-que) & **Antigravity** *(APKs placeholder por [`rushiranpise/sorry-google`](https://github.com/rushiranpise/sorry-google))*
-* **Entorno objetivo:** POCO X7 Pro (`rodin_eea`) — HyperOS 4 EEA (`OS4.0.1.0.XOJEUXM`, Android 17 / SDK 37)
-* **Release actual:** [sorrygoogle-v1.0](https://github.com/como-cuando-que/POCO-X7-Pro-HyperOS4-KSU-Modules/releases/tag/sorrygoogle-v1.0)
+* **Entorno objetivo:** POCO X7 Pro (`rodin_eea` / `rodin_global`) — HyperOS 4 (`OS4.0.1.0.XOJEUXM` / `OS4.0.2.0.XOJMIXM`, Android 17 / SDK 37)
+* **Release actual:** [sorrygoogle-v1.1](https://github.com/como-cuando-que/POCO-X7-Pro-HyperOS4-KSU-Modules/releases/tag/sorrygoogle-v1.1) *(anterior: [sorrygoogle-v1.0](https://github.com/como-cuando-que/POCO-X7-Pro-HyperOS4-KSU-Modules/releases/tag/sorrygoogle-v1.0))*
+
+---
+
+## `v1.1` (`versionCode=110`)
+
+### Novedades y cambios
+* **Bloqueo permanente de Play Auto Installs (`android.autoinstalls.config.Xiaomi.model`):**
+  * Sustituye el directorio opaco por **whiteout no destructivo** (`.remove` en Hybrid Mount / `mknod c 0 0` en OverlayFS, con respaldo automático `mount --bind` en `post-fs-data.sh` cuando no hay metamódulo/Magisk) sobre `/product/app/PlayAutoInstallStubApp` y `/product/priv-app/AndroidDeveloperVerifier/oat`.
+  * Elimina completamente `PlayAutoInstallStubApp` y `oat/` stock de `PackageManagerService` (evitando registros residuales en `packages.list` y avisos `DexOptHelperImpl`), e impide que **Google Play Store** vuelva a descargar la actualización `v1001` en `/data/app/` en segundo plano.
+  * Limpia cualquier actualización residual en `/data/app/*/*android.autoinstalls.config.Xiaomi.model*`, fija `pai_selection_page_complete=1` y elimina `/data/miui/pai/pre_install.appsflyer` en `customize.sh`, `post-fs-data.sh` (primer arranque `v1.1`) y `service.sh`.
+* **Verificación en el arranque (`service.sh`) y rollback (`uninstall.sh`):** comprueba que `/product/app/PlayAutoInstallStubApp` y `/product/priv-app/AndroidDeveloperVerifier/oat` permanezcan ocultos vía whiteout y añade limpieza de cachés/datos de `PlayAutoInstallStubApp` al desinstalar para restaurar limpiamente el APK stock de `/product/app/`.
+* **Verificado en vivo en `OS4.0.2.0.XOJMIXM` + `EVONIX 4.6.1` + `Hybrid Mount v6.2.6`:** `whiteouts=2, opaque=0`, `PlayAutoInstallStubApp` y `AndroidDeveloperVerifier/oat` ausentes tanto en root como en shell no-root, `android.autoinstalls.config.Xiaomi.model` ausente de `dumpsys`/`packages.list`/`package_cache`, `3/3` placeholders `sorry-google v6.7` (`vc=99999`) con SHA-256 exacto, `SELinux=Enforcing`, `0` procesos activos, `0` errores `privapp` y `0` crashes.
+
+### Integridad
+* **Archivo:** `HyperOS4_SorryGoogle_Placeholders_rodin_v1.1.zip` (`371,334 B`)
+* **SHA-256:** `aa0e4c52a0a55a736dbf6a97c270747b216b3d566eb6e2a831d644de9103dfa3`
 
 ---
 

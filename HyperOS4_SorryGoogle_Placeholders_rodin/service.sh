@@ -1,11 +1,14 @@
 #!/system/bin/sh
 # Verificacion y autorreparacion tras completar el arranque de Android.
-# Garantiza que los 3 placeholders de rushiranpise/sorry-google v6.7 queden activos y sin updates de Google.
+# Garantiza que los 3 placeholders de rushiranpise/sorry-google v6.7 sigan activos
+# y que Play Auto Installs (/product/app/PlayAutoInstallStubApp) siga oculto.
 
 MODDIR="${0%/*}"
 LOG="/data/local/tmp/sorry_google_placeholders.log"
 VERIFIER_MOD_APK="$MODDIR/system/product/priv-app/AndroidDeveloperVerifier/AndroidDeveloperVerifier.apk"
 VERIFIER_SYS_APK="/product/priv-app/AndroidDeveloperVerifier/AndroidDeveloperVerifier.apk"
+PAI_SYS_APK="/product/app/PlayAutoInstallStubApp/PlayAutoInstallStubApp.apk"
+PAI_PKG="android.autoinstalls.config.Xiaomi.model"
 SAFETYCORE_APK="$MODDIR/apks/safetycore-release.apk"
 CONTACTKEYS_APK="$MODDIR/apks/contactkeys-release.apk"
 
@@ -27,13 +30,15 @@ sys_vsha="$(sha256sum "$VERIFIER_SYS_APK" 2>/dev/null | awk '{print $1}')"
 if [ -n "$exp_vsha" ] && [ "$sys_vsha" = "$exp_vsha" ]; then
   log "OK: $VERIFIER_SYS_APK montado con placeholder v6.7 (SHA-256 verificado)."
 
-  # Si com.google.android.verifier estaba desinstalado para user 0, rehabilitar el placeholder
+  if [ ! -d "/product/priv-app/AndroidDeveloperVerifier/oat" ]; then
+    log "OK: /product/priv-app/AndroidDeveloperVerifier/oat oculto via whiteout."
+  fi
+
   if ! pm list packages --user 0 2>/dev/null | grep -q "^package:com\.google\.android\.verifier$"; then
     cmd package install-existing --user 0 com.google.android.verifier >/dev/null 2>&1 || true
     log "Rehabilitado placeholder com.google.android.verifier para user 0."
   fi
 
-  # Red de seguridad: si quedo alguna actualizacion de Google Play en /data/app, eliminarla
   cur_vpath="$(pm path com.google.android.verifier 2>/dev/null | head -n 1 | sed 's/^package://')"
   case "$cur_vpath" in
     /data/app/*)
@@ -95,10 +100,31 @@ ensure_user_placeholder() {
 ensure_user_placeholder "com.google.android.safetycore" "$SAFETYCORE_APK"
 ensure_user_placeholder "com.google.android.contactkeys" "$CONTACTKEYS_APK"
 
+# ------------------------------------------------------------------
+# 4. Verificar bloqueo permanente de Play Auto Installs (PAI)
+# ------------------------------------------------------------------
+settings put secure pai_selection_page_complete 1 >/dev/null 2>&1 || true
+rm -f /data/miui/pai/pre_install.appsflyer 2>/dev/null || true
+
+if [ ! -d "/product/app/PlayAutoInstallStubApp" ]; then
+  log "OK: /product/app/PlayAutoInstallStubApp eliminado via whiteout."
+elif [ ! -f "$PAI_SYS_APK" ]; then
+  log "OK: $PAI_SYS_APK oculto por bind-mount."
+else
+  log "AVISO: $PAI_SYS_APK sigue visible (verifica Hybrid Mount / bind fallback)."
+fi
+
+if pm path "$PAI_PKG" >/dev/null 2>&1; then
+  log "Detectado $PAI_PKG residual; retirando..."
+  cmd package uninstall-system-updates "$PAI_PKG" >/dev/null 2>&1 || \
+    pm uninstall-system-updates "$PAI_PKG" >/dev/null 2>&1 || true
+  pm uninstall --user 0 "$PAI_PKG" >/dev/null 2>&1 || true
+fi
+
 # Resumen final en log
-for p in com.google.android.verifier com.google.android.safetycore com.google.android.contactkeys; do
+for p in com.google.android.verifier com.google.android.safetycore com.google.android.contactkeys "$PAI_PKG"; do
   info="$(dumpsys package "$p" 2>/dev/null | grep -E "versionCode=|versionName=|codePath=" | head -n 3 | tr '\n' ' ')"
-  log "STATE $p: $info"
+  log "STATE $p: ${info:-ausente}"
 done
 
 exit 0

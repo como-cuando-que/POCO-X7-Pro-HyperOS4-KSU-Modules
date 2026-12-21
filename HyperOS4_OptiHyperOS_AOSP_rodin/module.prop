@@ -1,0 +1,6 @@
+id=opti_hyperos_rodin
+name=HyperOS 4 OptiHyperOS AOSP Efficiency (rodin)
+version=v2.3
+versionCode=230
+author=como-cuando-que & Antigravity
+description=Optimizacion limpia estilo AOSP para HyperOS 4.0.2.0.XOJMIXM + EVONIX 4.6.1 (rodin): LMKD/zRAM, VM, UFS iostats, CPU uclamp, Doze y WebUI KernelSU Next. Cero solapamiento con v1.4.1 y cero montajes (SUSFS-safe).

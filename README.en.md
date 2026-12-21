@@ -32,7 +32,8 @@ POCO-X7-Pro-HyperOS4-KSU-Modules/
 ├── HyperOS4_5_Notif_Icons_rodin/                    # Uncompressed files + CHANGELOG (ES/EN)
 ├── HyperOS4_SorryGoogle_Placeholders_rodin/         # Uncompressed files + CHANGELOG (ES/EN)
 ├── HyperOS4_Official_Launcher_rodin/                # Uncompressed files + CHANGELOG (ES/EN)
-└── HyperOS4_RustLauncherMod_POCO_Fix/               # Uncompressed files + CHANGELOG (ES/EN)
+├── HyperOS4_RustLauncherMod_POCO_Fix/               # Uncompressed files + CHANGELOG (ES/EN)
+└── HyperOS4_OptiHyperOS_AOSP_rodin/                 # Uncompressed files + CHANGELOG (ES/EN)
 ```
 
 > [!NOTE]
@@ -48,9 +49,10 @@ POCO-X7-Pro-HyperOS4-KSU-Modules/
 | 2 | **HyperOS 4 Flagship Visual Unlock (`rodin`)** (`hos4_flagship_visual_rodin`) | `v2.0.1` | [Release `visual-v2.0.1`](https://github.com/como-cuando-que/POCO-X7-Pro-HyperOS4-KSU-Modules/releases/tag/visual-v2.0.1) · [Direct `.zip`](https://github.com/como-cuando-que/POCO-X7-Pro-HyperOS4-KSU-Modules/releases/download/visual-v2.0.1/HyperOS4_Flagship_Visual_Unlock_rodin_v2.0.1.zip) | [Folder](./HyperOS4_Flagship_Visual_Unlock_rodin/) · [CHANGELOG](./HyperOS4_Flagship_Visual_Unlock_rodin/CHANGELOG.en.md) |
 | 3 | **HyperOS 4 90Hz Refresh Rate Unlock (`rodin`)** (`hos4_90hz_unlock_rodin`) | `v1.0` | [Release `refresh90hz-v1.0`](https://github.com/como-cuando-que/POCO-X7-Pro-HyperOS4-KSU-Modules/releases/tag/refresh90hz-v1.0) · [Direct `.zip`](https://github.com/como-cuando-que/POCO-X7-Pro-HyperOS4-KSU-Modules/releases/download/refresh90hz-v1.0/HyperOS4_90Hz_Unlock_rodin_v1.0.zip) | [Folder](./HyperOS4_90Hz_Unlock_rodin/) · [CHANGELOG](./HyperOS4_90Hz_Unlock_rodin/CHANGELOG.en.md) |
 | 4 | **HyperOS 4 5 Notification Icons (`rodin`)** (`hos4_5_notif_icons_rodin`) | `v1.0` | [Release `notif5icons-v1.0`](https://github.com/como-cuando-que/POCO-X7-Pro-HyperOS4-KSU-Modules/releases/tag/notif5icons-v1.0) · [Direct `.zip`](https://github.com/como-cuando-que/POCO-X7-Pro-HyperOS4-KSU-Modules/releases/download/notif5icons-v1.0/HyperOS4_5_Notif_Icons_rodin_v1.0.zip) | [Folder](./HyperOS4_5_Notif_Icons_rodin/) · [CHANGELOG](./HyperOS4_5_Notif_Icons_rodin/CHANGELOG.en.md) |
-| 5 | **HyperOS 4 Sorry Google Placeholders (`v6.7`)** (`hos4_sorry_google_placeholders`) | `v1.0` | [Release `sorrygoogle-v1.0`](https://github.com/como-cuando-que/POCO-X7-Pro-HyperOS4-KSU-Modules/releases/tag/sorrygoogle-v1.0) · [Direct `.zip`](https://github.com/como-cuando-que/POCO-X7-Pro-HyperOS4-KSU-Modules/releases/download/sorrygoogle-v1.0/HyperOS4_SorryGoogle_Placeholders_rodin_v1.0.zip) | [Folder](./HyperOS4_SorryGoogle_Placeholders_rodin/) · [CHANGELOG](./HyperOS4_SorryGoogle_Placeholders_rodin/CHANGELOG.en.md) |
+| 5 | **HyperOS 4 Sorry Google Placeholders (`v6.7`) + Anti-PAI** (`hos4_sorry_google_placeholders`) | `v1.1` | [Release `sorrygoogle-v1.1`](https://github.com/como-cuando-que/POCO-X7-Pro-HyperOS4-KSU-Modules/releases/tag/sorrygoogle-v1.1) · [Direct `.zip`](https://github.com/como-cuando-que/POCO-X7-Pro-HyperOS4-KSU-Modules/releases/download/sorrygoogle-v1.1/HyperOS4_SorryGoogle_Placeholders_rodin_v1.1.zip) | [Folder](./HyperOS4_SorryGoogle_Placeholders_rodin/) · [CHANGELOG](./HyperOS4_SorryGoogle_Placeholders_rodin/CHANGELOG.en.md) |
 | 6 | **HyperOS 4 Official Launcher for POCO (`rodin`)** (`hos4_official_launcher_rodin`) | `v1.0` | [Release `launcher-v1.0`](https://github.com/como-cuando-que/POCO-X7-Pro-HyperOS4-KSU-Modules/releases/tag/launcher-v1.0) · [Direct `.zip`](https://github.com/como-cuando-que/POCO-X7-Pro-HyperOS4-KSU-Modules/releases/download/launcher-v1.0/HyperOS4_Official_Launcher_rodin_v1.0.zip) | [Folder](./HyperOS4_Official_Launcher_rodin/) · [CHANGELOG](./HyperOS4_Official_Launcher_rodin/CHANGELOG.en.md) |
 | 7 | **HyperOS 4 Launcher Mod (Rust/Flutter) `[POCO Fix]`** (`hyperos_rust_launcher_mod`) | `v1.4-poco` | [Release `rustlauncher-v1.4-poco`](https://github.com/como-cuando-que/POCO-X7-Pro-HyperOS4-KSU-Modules/releases/tag/rustlauncher-v1.4-poco) · [Direct `.zip`](https://github.com/como-cuando-que/POCO-X7-Pro-HyperOS4-KSU-Modules/releases/download/rustlauncher-v1.4-poco/HyperOS4_RustLauncherMod_v1.4_POCO_Fix.zip) | [Folder](./HyperOS4_RustLauncherMod_POCO_Fix/) · [CHANGELOG](./HyperOS4_RustLauncherMod_POCO_Fix/CHANGELOG.en.md) |
+| 8 | **HyperOS 4 OptiHyperOS AOSP Efficiency (`rodin`)** (`opti_hyperos_rodin`) | `v2.3` | [Release `optihyperos-v2.3`](https://github.com/como-cuando-que/POCO-X7-Pro-HyperOS4-KSU-Modules/releases/tag/optihyperos-v2.3) · [Direct `.zip`](https://github.com/como-cuando-que/POCO-X7-Pro-HyperOS4-KSU-Modules/releases/download/optihyperos-v2.3/HyperOS4_OptiHyperOS_AOSP_rodin_v2.3.zip) | [Folder](./HyperOS4_OptiHyperOS_AOSP_rodin/) · [CHANGELOG](./HyperOS4_OptiHyperOS_AOSP_rodin/CHANGELOG.en.md) |
 
 ---
 
@@ -117,14 +119,15 @@ Replaces the status bar notification icon limit options (`None / 1 / 3`) with **
 
 ---
 
-## 5. HyperOS 4 Sorry Google Placeholders (`v6.7`)
+## 5. HyperOS 4 Sorry Google Placeholders (`v6.7`) + Anti-PAI
 
-Bundles all **3 empty placeholder APKs** from **[`rushiranpise/sorry-google` (`v6.7`)](https://github.com/rushiranpise/sorry-google/releases/tag/v6.7)** (`versionName=6.7`, `versionCode=99999`, `hasCode=false`, `0` permissions, `0` services/receivers) into a single reversible module to neutralize and block silent Play Store reinstallation of:
+Bundles all **3 empty placeholder APKs** from **[`rushiranpise/sorry-google` (`v6.7`)](https://github.com/rushiranpise/sorry-google/releases/tag/v6.7)** (`versionName=6.7`, `versionCode=99999`, `hasCode=false`, `0` permissions, `0` services/receivers) and, starting in **`v1.1`**, permanently hides **Play Auto Installs** (`android.autoinstalls.config.Xiaomi.model`):
 
-* **Android Developer Verifier (`com.google.android.verifier` — preinstalled in `/product/priv-app/AndroidDeveloperVerifier/`):** removes any active Google Play update in `/data/app/` (`uninstall-system-updates`) on install, clears stale `package_cache`/`dalvik-cache`, and systemlessly mounts `verifier-release.apk` (`125,390 B`) via **Hybrid Mount (OverlayFS)** *(with an automatic `mount --bind` fallback in `post-fs-data.sh` if no metamodule/Magisk is present; does **not** require `DisableApkVerification`)*.
+* **Android Developer Verifier (`com.google.android.verifier` — preinstalled in `/product/priv-app/AndroidDeveloperVerifier/`):** removes any active Google Play update in `/data/app/` (`uninstall-system-updates`) on install, clears stale `package_cache`/`dalvik-cache`, hides stock `oat/` via whiteout (`.remove` on Hybrid Mount / `mknod c 0 0` on OverlayFS), and systemlessly mounts `verifier-release.apk` (`125,390 B`) *(with an automatic `mount --bind` fallback in `post-fs-data.sh` if no metamodule/Magisk is present; does **not** require `DisableApkVerification`)*.
 * **Android System SafetyCore (`com.google.android.safetycore` — `/data/app/`):** automatically uninstalls any real Google-signed build and installs the `safetycore-release.apk` (`125,394 B`, `vc=99999`) placeholder.
 * **Android System Key Verifier (`com.google.android.contactkeys` — `/data/app/`):** automatically uninstalls any real Google-signed build and installs the `contactkeys-release.apk` (`125,384 B`, `vc=99999`) placeholder.
-* **Boot verification (`service.sh`) & clean rollback (`uninstall.sh`):** verifies all 3 packages by SHA-256 on boot; uninstalling the module in KernelSU Next clears caches to cleanly restore the stock `/product/priv-app/` `AndroidDeveloperVerifier` and removes the user-space placeholders (`safetycore` & `contactkeys`) only if their SHA-256 still matches `sorry-google v6.7`.
+* **Play Auto Installs (`android.autoinstalls.config.Xiaomi.model` — `/product/app/PlayAutoInstallStubApp/`):** from **`v1.1`**, removes the directory via **non-destructive whiteout** (`.remove` on Hybrid Mount / `mknod c 0 0` on OverlayFS, with automatic `mount --bind` fallback), preventing `PackageManager` from scanning it or Google Play Store from silently downloading `v1001` updates into `/data/app/`.
+* **Boot verification (`service.sh`) & clean rollback (`uninstall.sh`):** verifies all 3 packages by SHA-256 and confirms `PlayAutoInstallStubApp` and `AndroidDeveloperVerifier/oat` remain hidden via whiteout on boot; uninstalling the module restores the stock `/product/` APKs and removes user-space placeholders (`safetycore` & `contactkeys`) only if their SHA-256 still matches `sorry-google v6.7`.
 
 📂 **Files & changes:** [Module folder](./HyperOS4_SorryGoogle_Placeholders_rodin/) · [CHANGELOG.en.md](./HyperOS4_SorryGoogle_Placeholders_rodin/CHANGELOG.en.md) · **APK Credits:** [`rushiranpise/sorry-google`](https://github.com/rushiranpise/sorry-google)
 
@@ -156,7 +159,19 @@ Ready-to-flash **POCO** edition of **HyperOS 4 Launcher Mod (Rust/Flutter)** by 
 
 ---
 
-## 8. Quick Start & Uninstallation
+## 8. HyperOS 4 OptiHyperOS AOSP Efficiency (`rodin`)
+
+Systemless AOSP-clean efficiency module (**0 mounts in `/proc/mounts`, SUSFS-safe & EVONIX-safe**) with a **native KernelSU Next WebUI**, focused strictly on **RAM/LMKD/ZRAM, UFS I/O, CPU `uclamp`, Doze, and UI smoothness** with zero overlap against `POCO-X7-Pro-HyperOS4-Debloat-Optimize v1.4.1`.
+
+* **Live-audited `system.prop` (`OS4.0.2.0.XOJMIXM` + `EVONIX 4.6.1`):** tunes HyperOS 4's aggressive LMKD thresholds on 12 GB ZRAM (`psi_partial=100`, `psi_complete=700`, `thrashing_limit=100`, `decay=25`, `swap_free_low=10`, `ro.lmk.medium=700`, `ro.zram_backing_device_min_free_mb=1536` + live `lmkd_native` overrides), `systemuicompilerfilter=speed`, `heapstartsize=16m`, `madvise` 30 MB, `disable_linear_lookup=on`, `transaction_tracing=false`, `strictmode.disable=true`, `input.video_enabled=false`, `wifi.supplicant_scan_interval=120`, and anti-ad/log flags.
+* **WebUI + `apply_profile.sh` (8 clean keys):** `balanced` / `battery` / `gaming` profiles, `TUNE_VM_ZRAM` (`page-cluster=0`, `swappiness`, `vfs=60`, `stat_interval=10`), `TUNE_IO` (`iostats=0`/`add_random=0`, preserving EVONIX **ADIOS/CPQ**), `TUNE_UCLAMP` (caps `background`/`system-background` only, leaving `top-app` to MTK PowerHAL), `TUNE_DOZE`, `DISABLE_PHANTOM_PROCS` + `cached_apps_freezer=enabled`, `FORCE_120HZ=0` (respects `is_smart_fps=1` & `90Hz`), and `THERMAL_SCONFIG=auto` (`-1` stock / `0` / `10`).
+* **Clean rollback (`uninstall.sh` / `--restore-all`):** restores VM, `iostats`, `uclamp`, Doze, Phantom Procs, and refresh overrides to stock defaults; includes killswitch `/data/local/tmp/opti_hyperos_disable`.
+
+📂 **Files & changes:** [Module folder](./HyperOS4_OptiHyperOS_AOSP_rodin/) · [CHANGELOG.en.md](./HyperOS4_OptiHyperOS_AOSP_rodin/CHANGELOG.en.md)
+
+---
+
+## 9. Quick Start & Uninstallation
 
 ### Installation
 1. Download the module `.zip` from **[GitHub Releases](https://github.com/como-cuando-que/POCO-X7-Pro-HyperOS4-KSU-Modules/releases)** and copy it to your phone (e.g., `/sdcard/Documents/`).
@@ -168,11 +183,11 @@ Ready-to-flash **POCO** edition of **HyperOS 4 Launcher Mod (Rust/Flutter)** by 
 7. *(If installing **Rust Launcher Mod `[POCO Fix]`** and you want Super Widgets)* Also install **[HyperOS App Vault (`mods-center/HyperOS-App-Vault`)](https://gitlab.com/mods-center/HyperOS-App-Vault)**, open **HyperLauncherExt → Widget picker (App Vault) → `MIUI App Vault`**, and restart the launcher.
 
 ### Uninstallation
-Uninstall the module from **KernelSU Next → Modules** and reboot. All 7 modules include `uninstall.sh` to automatically restore stock state.
+Uninstall the module from **KernelSU Next → Modules** and reboot. All 8 modules include `uninstall.sh` to automatically restore stock state.
 
 ---
 
-## 9. Integrity (SHA-256)
+## 10. Integrity (SHA-256)
 
 | File (Releases) | Size | SHA-256 |
 |---|---:|---|
@@ -180,6 +195,7 @@ Uninstall the module from **KernelSU Next → Modules** and reboot. All 7 module
 | `HyperOS4_Flagship_Visual_Unlock_rodin_v2.0.1.zip` | `17,211 B` | `ab1478a290bca1ac853267b1749879f2e84fd5f0c086a6d05a3d2219f1c53192` |
 | `HyperOS4_90Hz_Unlock_rodin_v1.0.zip` | `2,620 B` | `05d75db2326b956d1ede734460e54a96c14b2c06326c1ace36e4f4c0ad7cb00a` |
 | `HyperOS4_5_Notif_Icons_rodin_v1.0.zip` | `9,083 B` | `e13f42561b4ec026780102884b9d7e1d04d501bbe98898c4d45d2376786165d2` |
-| `HyperOS4_SorryGoogle_Placeholders_rodin_v1.0.zip` | `370,531 B` | `27464c04c35075d30a6d9f341c69e1ce0e5a94eda0c8bda19acf51c22ca26dca` |
+| `HyperOS4_SorryGoogle_Placeholders_rodin_v1.1.zip` | `371,334 B` | `aa0e4c52a0a55a736dbf6a97c270747b216b3d566eb6e2a831d644de9103dfa3` |
 | `HyperOS4_Official_Launcher_rodin_v1.0.zip` | `29,097,558 B` | `f929ff3326e24907a125b8279366f3fbe91a9ed952c8fd18a2841aa3e8efe005` |
 | `HyperOS4_RustLauncherMod_v1.4_POCO_Fix.zip` | `37,207,968 B` | `6f72f2bd907f251dc5ec6b49ec0b7f1e17aa88bf436ac7648273a4f2e8504155` |
+| `HyperOS4_OptiHyperOS_AOSP_rodin_v2.3.zip` | `13,052 B` | `2465ea487970d3c7ca280037c16bc9f03ac9b93bd44838d3aa7992f340626fbb` |

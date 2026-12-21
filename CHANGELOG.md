@@ -83,10 +83,15 @@
 
 ---
 
-## 5. HyperOS 4 Sorry Google Placeholders (`v6.7`)
+## 5. HyperOS 4 Sorry Google Placeholders (`v6.7`) + Anti-PAI
 
 * **ID:** `hos4_sorry_google_placeholders`
-* **Release actual:** [sorrygoogle-v1.0](https://github.com/como-cuando-que/POCO-X7-Pro-HyperOS4-KSU-Modules/releases/tag/sorrygoogle-v1.0) · **Archivos:** [Carpeta](./HyperOS4_SorryGoogle_Placeholders_rodin/) · **Detalle:** [CHANGELOG.md](./HyperOS4_SorryGoogle_Placeholders_rodin/CHANGELOG.md)
+* **Release actual:** [sorrygoogle-v1.1](https://github.com/como-cuando-que/POCO-X7-Pro-HyperOS4-KSU-Modules/releases/tag/sorrygoogle-v1.1) *(anterior: [sorrygoogle-v1.0](https://github.com/como-cuando-que/POCO-X7-Pro-HyperOS4-KSU-Modules/releases/tag/sorrygoogle-v1.0))* · **Archivos:** [Carpeta](./HyperOS4_SorryGoogle_Placeholders_rodin/) · **Detalle:** [CHANGELOG.md](./HyperOS4_SorryGoogle_Placeholders_rodin/CHANGELOG.md)
+
+### `v1.1` (`versionCode=110`)
+* Añadido bloqueo permanente de **Play Auto Installs** (`android.autoinstalls.config.Xiaomi.model`) y ocultación de `AndroidDeveloperVerifier/oat` mediante **whiteout no destructivo** (`.remove` en Hybrid Mount / `mknod c 0 0` en OverlayFS, con fallback `mount --bind` en `post-fs-data.sh`), limpieza de `/data/app/*/*android.autoinstalls.config.Xiaomi.model*` y verificación en `service.sh`.
+* Rollback limpio en `uninstall.sh` (limpia cachés/datos de `PlayAutoInstallStubApp` para restaurar el APK stock).
+* Verificado en vivo en `OS4.0.2.0.XOJMIXM` + `EVONIX 4.6.1` + `Hybrid Mount v6.2.6`: `whiteouts=2, opaque=0`, `PlayAutoInstallStubApp` y `AndroidDeveloperVerifier/oat` ausentes tanto en root como en shell no-root, `android.autoinstalls.config.Xiaomi.model` ausente de `dumpsys`/`packages.list`/`package_cache`, `3/3` placeholders `sorry-google v6.7` (`vc=99999`) con SHA-256 exacto, `SELinux=Enforcing`, `0` errores `privapp` y `0` crashes.
 
 ### `v1.0` (`versionCode=100`)
 * Lanzamiento inicial para POCO X7 Pro (`rodin_eea`) en HyperOS 4 EEA (`OS4.0.1.0.XOJEUXM`, Android 17), integrando los **3 APKs placeholder vacíos** de [`rushiranpise/sorry-google` **v6.7**](https://github.com/rushiranpise/sorry-google/releases/tag/v6.7) (`versionName=6.7`, `versionCode=99999`, `hasCode=false`, `0` permisos):
@@ -119,3 +124,14 @@
 ### `v1.4-poco` (`versionCode=6`)
 * Integra automáticamente el fix de compatibilidad POCO sobre el mod original `v1.4` de **🅺🅰🆂🅷🅸 / Mods Center** sin modificar sus binarios: detección automática POCO, guarda anti-conflicto con `hos4_official_launcher_rodin`, creación de `system.prop` (`ro.miui.product.home=com.miui.home`), whiteout no destructivo de `MiLauncherGlobal` (`.remove` para Hybrid Mount / `mknod c 0 0` para OverlayFS), permisos `FINDER_ACCESS` y `MIUI_FREEFORM_WINDOW` para Android 17 (`enforce`), limpieza de `package_cache` y gestión automática del rol `HOME` al instalar y desinstalar.
 * Recomendado combinar con **[HyperOS App Vault (`mods-center/HyperOS-App-Vault`)](https://gitlab.com/mods-center/HyperOS-App-Vault)** (eligiendo `App Vault MIUI` en `HyperLauncherExt`) si se desean Super Widgets.
+
+---
+
+## 8. HyperOS 4 OptiHyperOS AOSP Efficiency (`rodin`)
+
+* **ID:** `opti_hyperos_rodin`
+* **Release actual:** [optihyperos-v2.3](https://github.com/como-cuando-que/POCO-X7-Pro-HyperOS4-KSU-Modules/releases/tag/optihyperos-v2.3) · **Archivos:** [Carpeta](./HyperOS4_OptiHyperOS_AOSP_rodin/) · **Detalle:** [CHANGELOG.md](./HyperOS4_OptiHyperOS_AOSP_rodin/CHANGELOG.md)
+
+### `v2.3` (`versionCode=230`)
+* Módulo systemless de eficiencia limpia estilo AOSP (**0 montajes, SUSFS-safe y EVONIX-safe**) con **WebUI nativa en KernelSU Next** y cero solapamiento con `POCO-X7-Pro-HyperOS4-Debloat-Optimize v1.4.1`: tuning auditado en vivo de LMKD/zRAM, VM (`page-cluster=0`, sin `watermark_scale_factor`), UFS `iostats=0`/`add_random=0` (preserva ADIOS/CPQ), CPU `uclamp` (`background`/`system-background`; respeta PowerHAL en `top-app`), Doze, Phantom Procs/Freezer y `120Hz`/`sconfig` opcionales.
+* Verificado en vivo en `OS4.0.2.0.XOJMIXM` + `EVONIX 4.6.1`: `0` montajes (`OPTI_MOUNTS=0`, SUSFS-safe), correspondencia 1:1 en VM/LMKD/UFS `iostats=0` (ADIOS/CPQ intactos)/`background` & `system-background` `uclamp.max`/Doze/Freezer, `SELinux=Enforcing` y `0` errores.

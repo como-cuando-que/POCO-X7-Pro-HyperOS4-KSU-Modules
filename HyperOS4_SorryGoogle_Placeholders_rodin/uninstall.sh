@@ -1,13 +1,18 @@
 #!/system/bin/sh
 # Rollback limpio al desinstalar el modulo desde KernelSU Next:
-# 1) Limpia caches y datos de AndroidDeveloperVerifier para que el APK original de Google
-#    en /product/priv-app se reescanee sin conflicto de firma al reiniciar.
+# 1) Limpia caches y datos de AndroidDeveloperVerifier y PlayAutoInstallStubApp para que
+#    ambos APKs originales de /product se reescaneen limpiamente al reiniciar.
 # 2) Programa limpieza unica en el siguiente arranque para retirar los placeholders de usuario
 #    (safetycore y contactkeys) SOLO si siguen siendo los APK de sorry-google v6.7.
 
 rm -rf /data/system/package_cache/*/*AndroidDeveloperVerifier* 2>/dev/null || true
 rm -rf /data/dalvik-cache/arm64/*AndroidDeveloperVerifier* 2>/dev/null || true
 rm -rf /data/data/com.google.android.verifier /data/user_de/0/com.google.android.verifier 2>/dev/null || true
+
+rm -rf /data/system/package_cache/*/*PlayAutoInstallStubApp* 2>/dev/null || true
+rm -rf /data/dalvik-cache/arm64/*PlayAutoInstallStubApp* 2>/dev/null || true
+rm -rf /data/data/android.autoinstalls.config.Xiaomi.model /data/user_de/0/android.autoinstalls.config.Xiaomi.model 2>/dev/null || true
+
 rm -f /data/local/tmp/sorry_google_placeholders.log 2>/dev/null || true
 
 mkdir -p /data/adb/service.d
